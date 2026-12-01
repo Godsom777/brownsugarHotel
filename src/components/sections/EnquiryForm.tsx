@@ -47,10 +47,10 @@ const ENQUIRY_MODES: Array<{
   label: string;
   icon: "bed" | "utensils" | "users";
 }> = [
-    { type: "room", label: "Room Stay", icon: "bed" },
-    { type: "dining", label: "Table Reservation", icon: "utensils" },
-    { type: "event", label: "Private Event", icon: "users" },
-  ];
+  { type: "room", label: "Room Stay", icon: "bed" },
+  { type: "dining", label: "Table Reservation", icon: "utensils" },
+  { type: "event", label: "Private Event", icon: "users" },
+];
 
 export function EnquiryForm({
   initialFormToken,

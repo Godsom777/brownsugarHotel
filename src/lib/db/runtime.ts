@@ -72,7 +72,7 @@ export async function withAppDatabase<T>(
       globalForDb.__brownsugarExternalPgRetryAfter = Date.now() + EXTERNAL_PG_COOLDOWN_MS;
     } finally {
       if (managed) {
-        await managed.close().catch(() => { });
+        await managed.close().catch(() => {});
       }
     }
   }
