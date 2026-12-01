@@ -28,16 +28,16 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
     ).toBeVisible();
 
     // Filter menu by course tab
-    await page.getByRole("tab", { name: "Owerri & Eastern Classics" }).click();
-    await expect(page.getByText("Ofe Owerri Royal Bowl")).toBeVisible();
-    await expect(page.getByText("Showing 3 dishes")).toBeVisible();
+    await page.getByRole("tab", { name: "Soups and Swallow" }).click();
+    await expect(page.getByText("Nsala Soup")).toBeVisible();
+    await expect(page.getByText("Showing 9 dishes")).toBeVisible();
 
-    // Clicking "Request Dates" on Caramel Junior Suite selects it immediately in the enquiry form
+    // Clicking "Request Dates" on Deluxe (3rd room) selects it immediately in the enquiry form
     await page
       .getByRole("link", { name: /Request Dates/i })
       .nth(2)
       .click();
-    await expect(page.locator("#enquiry-room")).toHaveValue("caramel-junior-suite");
+    await expect(page.locator("#enquiry-room")).toHaveValue("deluxe");
 
     // Run WCAG 2.2 AA axe audit
     const accessibilityScanResults = await new AxeBuilder({ page })
@@ -76,11 +76,11 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
   test("renders dedicated /menu and /rooms SEO routes cleanly", async ({ page }) => {
     const menuRes = await page.goto("/menu");
     expect(menuRes?.status()).toBe(200);
-    await expect(page.getByText("Ofe Owerri Royal Bowl")).toBeVisible();
+    await expect(page.getByText("Brown Sugar Platter (for 3–5)")).toBeVisible();
 
     const roomsRes = await page.goto("/rooms");
     expect(roomsRes?.status()).toBe(200);
-    await expect(page.getByRole("heading", { name: "The Brown Sugar Suite" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Prestige 3" })).toBeVisible();
   });
 
   test("submits a room stay enquiry and displays confirmation reference", async ({ page }) => {

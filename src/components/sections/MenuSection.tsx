@@ -154,8 +154,8 @@ export function MenuSection({ categories }: MenuSectionProps) {
               All-day cooking from Owerri markets and the charcoal grill.
             </Heading>
             <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
-              Morning pap and warm demerara brioche, heritage Ofe Owerri bowls, and molasses-glazed
-              roasts served in the courtyard or in-room.
+              Traditional Eastern soups and swallow, smoky rice dishes, peppered proteins, house
+              specials, freshly baked breads, and chilled drinks served in the courtyard or in-room.
             </Text>
 
             {/* Dish Search Input */}

@@ -32,13 +32,18 @@ describe("menu CSV parser & Naira price normalization", () => {
     const seedCsv = readFileSync(join(process.cwd(), "data", "menu-seed.csv"), "utf8");
     const items = parseMenuCsv(seedCsv);
 
-    expect(items.length).toBeGreaterThanOrEqual(15);
-    const ofeOwerri = items.find((item) => item.itemName === "Ofe Owerri Royal Bowl");
-    expect(ofeOwerri).toBeDefined();
-    expect(ofeOwerri?.priceNaira).toBe(24000);
-    expect(ofeOwerri?.categorySlug).toBe("owerri-eastern-classics");
-    expect(ofeOwerri?.dietaryTags).toContain("gluten-free");
-    expect(ofeOwerri?.isFeatured).toBe(true);
+    expect(items).toHaveLength(104);
+    const platter = items.find((item) => item.itemName === "Brown Sugar Platter (for 3–5)");
+    expect(platter).toBeDefined();
+    expect(platter?.priceNaira).toBe(80000);
+    expect(platter?.categorySlug).toBe("specials");
+    expect(platter?.dietaryTags).toContain("signature");
+    expect(platter?.isFeatured).toBe(true);
+
+    const ogbono = items.find((item) => item.itemName === "Ogbọnọ Soup");
+    expect(ogbono).toBeDefined();
+    expect(ogbono?.priceNaira).toBe(3500);
+    expect(ogbono?.categorySlug).toBe("soups-and-swallow");
   });
 
   it("rejects duplicate items within the same category and unknown dietary tags", () => {

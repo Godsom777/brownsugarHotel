@@ -89,7 +89,7 @@ describe("Phase 4 abuse protection, enquiry validation & persistence", () => {
       guestName: "Adaeze Nwosu",
       guestEmail: "adaeze@example.com",
       guestPhone: "+234 803 123 4567",
-      roomSlug: "caramel-junior-suite",
+      roomSlug: "prestige-1",
       checkInDate: checkIn,
       checkOutDate: checkOut,
       guestsCount: 2,
@@ -102,7 +102,7 @@ describe("Phase 4 abuse protection, enquiry validation & persistence", () => {
       guestName: "Adaeze Nwosu",
       guestEmail: "adaeze@example.com",
       guestPhone: "+234 803 123 4567",
-      roomSlug: "caramel-junior-suite",
+      roomSlug: "prestige-1",
       checkInDate: checkOut,
       checkOutDate: checkIn,
       guestsCount: 2,
@@ -133,7 +133,7 @@ describe("Phase 4 abuse protection, enquiry validation & persistence", () => {
         guestName: "Chinedu Okafor",
         guestEmail: "chinedu@example.com",
         guestPhone: "+234 809 555 0192",
-        roomSlug: "executive-deluxe",
+        roomSlug: "deluxe",
         checkInDate: checkIn,
         checkOutDate: checkOut,
         guestsCount: 2,
@@ -144,9 +144,9 @@ describe("Phase 4 abuse protection, enquiry validation & persistence", () => {
       const created = await createEnquiry(managed.db, validated, ipHash);
 
       expect(created.referenceCode).toMatch(/^BSH-\d{8}-\d{4}$/);
-      expect(created.roomName).toBe("Executive Deluxe");
+      expect(created.roomName).toBe("Deluxe");
       expect(created.nights).toBe(3);
-      expect(created.estimatedTotalNaira).toBe(285000);
+      expect(created.estimatedTotalNaira).toBe(135000);
 
       const rows = await listEnquiries(managed.db, { status: "pending" });
       expect(rows).toHaveLength(1);

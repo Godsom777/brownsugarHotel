@@ -30,16 +30,16 @@ const GALLERY_PLATES: readonly GalleryPlate[] = [
     plateNumber: "02",
     title: "The Kitchen & Grill Pass",
     caption:
-      "[PHOTO PLACEHOLDER] Charcoal-fired suya skewers, cast-iron skillets, and freshly pounded yam service.",
+      "[PHOTO PLACEHOLDER] Charcoal-grilled barbecue fish, peppered proteins, and fresh Eastern soups served hot.",
     aspectSpec: "16:10 · Culinary Craft",
     gradient: "linear-gradient(135deg, #3c2214 0%, #8a491c 48%, #1e1510 100%)",
   },
   {
     id: "cane-bar",
     plateNumber: "03",
-    title: "The Molasses Bar & Evening Lounge",
+    title: "The Bar & Evening Lounge",
     caption:
-      "[PHOTO PLACEHOLDER] Small-batch spirits, spiced zobo infusions, and low-lit timber joinery after dusk.",
+      "[PHOTO PLACEHOLDER] Chilled wines, fine spirits, snooker table, and low-lit timber joinery after dusk.",
     aspectSpec: "16:10 · Evening Ambience",
     gradient: "linear-gradient(145deg, #18110d 0%, #422719 58%, #261a14 100%)",
   },
@@ -53,12 +53,12 @@ const GALLERY_PLATES: readonly GalleryPlate[] = [
     gradient: "linear-gradient(125deg, #4b3325 0%, #2c1e16 60%, #18110d 100%)",
   },
   {
-    id: "morning-table",
+    id: "bakery-table",
     plateNumber: "05",
-    title: "The Morning Table",
+    title: "Fresh Bakery & All-Day Table",
     caption:
-      "[PHOTO PLACEHOLDER] Clove-infused akamu, warm demerara brioche, and single-origin espresso served from 07:00.",
-    aspectSpec: "16:10 · Morning Service",
+      "[PHOTO PLACEHOLDER] Warm jumbo, butter, and sardine breads alongside hearty rice dishes and house specials.",
+    aspectSpec: "16:10 · All-Day Service",
     gradient: "linear-gradient(135deg, #6d3c1a 0%, #3a2316 55%, #1e1510 100%)",
   },
 ];

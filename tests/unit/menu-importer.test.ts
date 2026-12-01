@@ -34,20 +34,20 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
       actorEmail: "chef@brownsugarhotel.com",
     });
 
-    expect(summary.categoriesCreated).toBe(6);
+    expect(summary.categoriesCreated).toBe(9);
     expect(summary.categoriesUpdated).toBe(0);
-    expect(summary.itemsCreated).toBe(17);
+    expect(summary.itemsCreated).toBe(104);
     expect(summary.itemsUpdated).toBe(0);
 
     const menu = await getFullMenu(managed.db);
-    expect(menu).toHaveLength(6);
-    expect(menu[0]?.name).toBe("Morning Table");
+    expect(menu).toHaveLength(9);
+    expect(menu[0]?.name).toBe("Drinks");
 
-    const easternClassics = menu.find((c) => c.slug === "owerri-eastern-classics");
-    expect(easternClassics).toBeDefined();
-    expect(easternClassics?.items).toHaveLength(3);
-    expect(easternClassics?.items[0]?.name).toBe("Ofe Owerri Royal Bowl");
-    expect(easternClassics?.items[0]?.priceNaira).toBe(24000);
+    const soups = menu.find((c) => c.slug === "soups-and-swallow");
+    expect(soups).toBeDefined();
+    expect(soups?.items).toHaveLength(9);
+    expect(soups?.items[0]?.name).toBe("Egusi");
+    expect(soups?.items[0]?.priceNaira).toBe(3500);
 
     const logs = await managed.db.select().from(auditLogs);
     expect(logs).toHaveLength(1);
@@ -60,7 +60,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
 
     const initialCsv = [
       "category,name,description,price,dietary_tags,available,sort_order",
-      'Morning Table,Akamu & Brioche,Warm pap and brioche,"₦8,500",vegetarian,true,10',
+      'Specials,Barbecue Fish,Charcoal grilled whole fish,"₦20,000",gluten-free,true,10',
     ].join("\n");
 
     const first = await importMenuCsv(managed.db, initialCsv);
@@ -69,7 +69,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
 
     const updatedCsv = [
       "category,name,description,price,dietary_tags,available,sort_order",
-      'Morning Table,Akamu & Brioche,Updated description,"₦9,500",vegetarian|signature,false,10',
+      'Specials,Barbecue Fish,Updated description,"₦22,000",gluten-free|signature,false,10',
     ].join("\n");
 
     const second = await importMenuCsv(managed.db, updatedCsv);
@@ -81,26 +81,27 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
     const menu = await getFullMenu(managed.db);
     expect(menu).toHaveLength(1);
     expect(menu[0]?.items).toHaveLength(1);
-    expect(menu[0]?.items[0]?.priceNaira).toBe(9500);
+    expect(menu[0]?.items[0]?.priceNaira).toBe(22000);
     expect(menu[0]?.items[0]?.description).toBe("Updated description");
     expect(menu[0]?.items[0]?.isAvailable).toBe(false);
     expect(menu[0]?.items[0]?.isFeatured).toBe(true);
   });
 
-  it("seeds and retrieves the 4 marked placeholder room tiers idempotently", async () => {
+  it("seeds and retrieves the 8 confirmed room categories idempotently", async () => {
     await runMigrations(managed);
 
     const firstCount = await seedPlaceholderRooms(managed.db);
-    expect(firstCount).toBe(4);
+    expect(firstCount).toBe(8);
 
     const secondCount = await seedPlaceholderRooms(managed.db);
-    expect(secondCount).toBe(4);
+    expect(secondCount).toBe(8);
 
     const activeRooms = await getActiveRooms(managed.db);
-    expect(activeRooms).toHaveLength(4);
-    expect(activeRooms[0]?.slug).toBe("courtyard-classic");
-    expect(activeRooms[0]?.isPlaceholder).toBe(true);
-    expect(activeRooms[3]?.slug).toBe("brown-sugar-suite");
-    expect(activeRooms[3]?.ratePerNightNaira).toBe(210000);
+    expect(activeRooms).toHaveLength(8);
+    expect(activeRooms[0]?.slug).toBe("exclusive");
+    expect(activeRooms[0]?.ratePerNightNaira).toBe(35000);
+    expect(activeRooms[0]?.isPlaceholder).toBe(false);
+    expect(activeRooms[7]?.slug).toBe("prestige-3");
+    expect(activeRooms[7]?.ratePerNightNaira).toBe(150000);
   });
 });

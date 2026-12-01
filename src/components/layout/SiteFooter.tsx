@@ -70,7 +70,10 @@ export function SiteFooter() {
               <address className="type-small mt-[var(--space-2)] space-y-[var(--space-1)] not-italic text-[var(--color-ink-muted-on-dark)]">
                 <p className="flex items-start gap-[var(--space-1)]">
                   <Icon name="location" className="mt-[4px] text-[var(--color-accent-on-dark)]" />
-                  <span>[STREET ADDRESS PLACEHOLDER], Egbu, Owerri North, Imo State, Nigeria</span>
+                  <span>
+                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
+                    Nigeria
+                  </span>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="clock" className="text-[var(--color-accent-on-dark)]" />
@@ -78,7 +81,12 @@ export function SiteFooter() {
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="phone" className="text-[var(--color-accent-on-dark)]" />
-                  <span>[+234 000 000 0000]</span>
+                  <a
+                    href="tel:+2348133238280"
+                    className="tabular-price hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    08133238280
+                  </a>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="envelope" className="text-[var(--color-accent-on-dark)]" />

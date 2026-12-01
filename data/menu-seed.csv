@@ -1,18 +1,105 @@
 category,name,description,price,dietary_tags,available,sort_order
-Morning Table,Akamu & Warm Cane Brioche,"Fermented yellow corn pap infused with cloves and ginger, served with toasted demerara brioche and crisp akara.",₦8500,vegetarian|signature,true,10
-Morning Table,Egbu Farmhouse Breakfast,"Two pasture-raised eggs any style, smoked peppered beef sausage, blistered cherry tomatoes, sautéed mushrooms, and sourdough toast.",₦14500,,true,20
-Morning Table,Caramelized Plantain & Egg Frittata,"Sweet ripe plantain, slow-caramelized onions, scent leaf, and aged cheddar baked in cast iron.",₦11000,vegetarian|gluten-free,true,30
-Small Plates & Grills,Suya-Spiced Lamb Skewers,"Charcoal-grilled lamb loin crusted in toasted groundnut yaji, pickled red onions, and charred lime.",₦16500,spicy|contains-nuts|gluten-free|signature,true,10
-Small Plates & Grills,Crispy Calamari & Ata Rodo Aioli,"Tender lagoon squid dusted in cassava flour, flash-fried and paired with smoked habanero-citrus emulsion.",₦15000,spicy,true,20
-Small Plates & Grills,Ugba & Smoked Fish Crostini,"Oil bean salad tossed with flaked smoked catfish, utazi leaf, and palm oil vinaigrette over grilled artisan bread.",₦12500,signature,true,30
-Owerri & Eastern Classics,Ofe Owerri Royal Bowl,"Rich heritage soup simmered with snails, dried stockfish, assorted cuts, uziza, and ukazi leaves, served with pounded yam.",₦24000,gluten-free|signature,true,10
-Owerri & Eastern Classics,Ofe Nsala & Fresh Catfish,"Delicate white soup infused with utazi, ehuru, and yam thickener over river catfish fillets.",₦22500,gluten-free|spicy,true,20
-Owerri & Eastern Classics,Nkwobi Courtyard Skillet,"Slow-braised cow foot folded into spiced palm oil and ugba emulsion, garnished with utazi and onion rings.",₦17500,gluten-free|spicy,true,30
-Mains & Roasts,Molasses-Glazed Duck Breast,"Pan-seared duck breast finished with dark cane molasses and tamarind jus, roasted sweet potato mash, and wilted greens.",₦29500,gluten-free|signature,true,10
-Mains & Roasts,Chargrilled Giwan Ruwa (Nile Perch),"Herb-basted Nile perch steak over coconut-scented rice, grilled asparagus, and lemon-thyme butter.",₦26000,gluten-free,true,20
-Mains & Roasts,braised Short Rib & Smoked Jollof,"12-hour beef short rib over firewood-smoked party jollof rice, plantain dodo, and bone marrow reduction.",₦27500,signature,true,30
-Mains & Roasts,Charred Cauliflower & Groundnut Stew,"Whole roasted cauliflower crown over velvety roasted peanut and tomato reduction with steamed ofada rice.",₦16000,vegetarian|contains-nuts|gluten-free,true,40
-Desserts & Cane Sweets,Burnt Brown Sugar Basque Cheesecake,"Creamy caramelized cheesecake topped with dark demerara crackle and macerated tropical berries.",₦11500,vegetarian|signature,true,10
-Desserts & Cane Sweets,Warm Molasses Sticky Toffee Pudding,"Spiced date and molasses sponge with warm salted caramel sauce and house vanilla bean gelato.",₦10500,vegetarian,true,20
-Cocktails & Cellar,The Egbu Old Fashioned,"Small-batch bourbon stirred with charred demerara syrup, aromatic bitters, and expressed orange peel.",₦13500,vegetarian|gluten-free|signature,true,10
-Cocktails & Cellar,Zobo & Spiced Cane Fizz,"House-steeped hibiscus flower, crushed ginger, alligator pepper tincture, lime juice, and sparkling water.",₦7500,vegetarian|gluten-free,true,20
+Drinks,Life,"Chilled Nigerian lager beer.",₦1700,,true,10
+Drinks,Snooker,"Table game session at the lounge.",₦500,,true,20
+Drinks,4th Street,"Chilled sweet red or white wine bottle.",₦12000,vegetarian|gluten-free,true,30
+Drinks,Fanta,"Chilled orange sparkling soft drink.",₦1000,vegetarian|gluten-free,true,40
+Drinks,Small Nines,"Small bottle of Nines wine.",₦3500,vegetarian|gluten-free,true,50
+Drinks,Medium Stout,"Chilled medium dark stout.",₦2000,,true,60
+Drinks,Big Legend,"Chilled full-size Legend Extra Stout.",₦1700,,true,70
+Drinks,Yogurt Hebron,"Chilled creamy Hebron yogurt drink.",₦2500,vegetarian|gluten-free,true,80
+Drinks,Budweiser,"Chilled American-style lager.",₦2000,,true,90
+Drinks,Popcorn,"Freshly popped crisp lounge snack.",₦1500,vegetarian|gluten-free,true,100
+Drinks,Malt,"Chilled non-alcoholic malt beverage.",₦1200,vegetarian,true,110
+Drinks,Flying Fish,"Chilled lemon-flavoured beer.",₦1700,,true,120
+Drinks,Blue Bullet,"Chilled Blue Bullet energy drink.",₦3500,vegetarian|gluten-free,true,130
+Drinks,Gulder,"Chilled crisp golden lager.",₦2000,,true,140
+Drinks,Heineken,"Chilled premium pale lager.",₦2000,,true,150
+Drinks,Chivita Active,"Chilled citrus fruit juice pack.",₦3500,vegetarian|gluten-free,true,160
+Drinks,Meat Pie,"Flaky baked pastry filled with seasoned minced beef.",₦1000,,true,170
+Drinks,Predator,"Chilled Predator energy drink.",₦1500,vegetarian|gluten-free,true,180
+Drinks,Star Radler,"Chilled citrus-infused radler beer.",₦1500,,true,190
+Drinks,Coke,"Chilled Coca-Cola classic.",₦1000,vegetarian|gluten-free,true,200
+Drinks,Double Black,"Chilled Smirnoff Ice Double Black.",₦1700,,true,210
+Drinks,Hollandia,"Chilled Hollandia drinking yogurt.",₦4000,vegetarian|gluten-free,true,220
+Drinks,Big Nines,"Full-size bottle of Nines wine.",₦15000,vegetarian|gluten-free,true,230
+Drinks,Orijin Beer,"Chilled herbal-infused beer.",₦2000,,true,240
+Drinks,Sprite,"Chilled lemon-lime sparkling drink.",₦1000,vegetarian|gluten-free,true,250
+Drinks,Big Best,"Full-size bottle of Best cream liqueur or spirit.",₦5000,,true,260
+Drinks,Hero,"Chilled Hero lager beer.",₦1700,,true,270
+Drinks,Exotic,"Chilled Chivita Exotic tropical juice.",₦3500,vegetarian|gluten-free,true,280
+Drinks,Desperado,"Chilled tequila-flavoured beer.",₦1700,,true,290
+Drinks,Star,"Chilled Star lager beer.",₦2000,,true,300
+Drinks,Smirnoff Ice (Big),"Chilled large bottle of Smirnoff Ice.",₦2000,,true,310
+Drinks,Fayrouz,"Chilled sparkling malt soft drink.",₦1500,vegetarian,true,320
+Drinks,Orijin Bitters,"Herbal bitters served chilled.",₦2500,gluten-free,true,330
+Drinks,Tiger,"Chilled Tiger lager beer.",₦1700,,true,340
+Soups and Swallow,Egusi,"Rich melon seed soup cooked with leafy greens and traditional spices.",₦3500,gluten-free|signature,true,10
+Soups and Swallow,Nsala Soup,"Delicate Eastern white soup seasoned with utazi, ehuru, and yam thickener.",₦3500,gluten-free|spicy|signature,true,20
+Soups and Swallow,Vegetable Soup,"Fresh fluted pumpkin and waterleaf simmered in rich palm oil sauce.",₦3500,gluten-free,true,30
+Soups and Swallow,Okro Ugba Soup,"Fresh okra soup enriched with savoury Eastern oil bean salad.",₦3500,gluten-free|signature,true,40
+Soups and Swallow,Uha Soup,"Classic Imo State oha leaf soup thickened with cocoyam and traditional seasoning.",₦3500,gluten-free|signature,true,50
+Soups and Swallow,Ogbọnọ Soup,"Velvety draw soup simmered from wild mango seeds and aromatic spices.",₦3500,gluten-free,true,60
+Soups and Swallow,Afang Soup,"Hearty afang and waterleaf soup slow-cooked in palm oil.",₦3500,gluten-free,true,70
+Soups and Swallow,Okro Soup,"Freshly chopped okra simmered with palm oil and local seasoning.",₦3500,gluten-free,true,80
+Soups and Swallow,Bitter Leaf,"Traditional onugbu soup thickened with cocoyam and slow-simmered to balance.",₦3500,gluten-free,true,90
+Specials,Sharwarma,"Spiced grilled meat wrapped in warm flatbread with creamy house dressing and slaw.",₦4500,,true,10
+Specials,Barbecue Fish,"Whole fish marinated in house spices and charcoal-grilled to a smoky finish.",₦20000,gluten-free|spicy|signature,true,20
+Specials,Chicken Curry Sauce / White Rice,"Fragrant spiced chicken curry sauce served over steamed white rice.",₦12000,gluten-free,true,30
+Specials,Jollof Rice and Chicken,"Smoky party-style jollof rice paired with seasoned grilled chicken.",₦10500,signature,true,40
+Specials,Sharwama,"Classic house-spiced shawarma wrap with crisp cabbage and sauce.",₦4000,,true,50
+Specials,"White Rice, Stew and Chicken","Steamed white rice served with rich Nigerian tomato stew and seasoned chicken.",₦11500,gluten-free,true,60
+Specials,Fried Rice and Chicken,"Seasoned vegetable fried rice served with golden-brown chicken.",₦10500,,true,70
+Specials,Tomatoes Sauce / Vegetable Sauce,"Rich stewed tomato or fresh garden vegetable sauce accompaniment.",₦2500,vegetarian|gluten-free,true,80
+Specials,Pasta Pomodoro,"Al dente pasta tossed in slow-simmered plum tomato, garlic, and basil sauce.",₦12000,vegetarian,true,90
+Specials,Ugba and Dry Fish,"Traditional oil bean salad folded with smoked dry fish, utazi, and palm oil dressing.",₦7500,gluten-free|spicy|signature,true,100
+Specials,Thai Chicken Fried Rice,"Wok-tossed aromatic fried rice with tender chicken, herbs, and savoury Thai seasoning.",₦14000,signature,true,110
+Specials,Brown Sugar Platter (for 3–5),"Generous signature sharing platter of house grills, proteins, and sides for three to five guests.",₦80000,signature,true,120
+Specials,Pasta Alfredo,"Creamy parmesan and garlic butter pasta finished with cracked black pepper.",₦15000,vegetarian,true,130
+Specials,DonChester,"House specialty chilled treat.",₦2000,,true,140
+Specials,Swallow with Any Soup and Chicken,"Your choice of swallow and traditional Eastern soup paired with seasoned chicken.",₦12000,gluten-free|signature,true,150
+Specials,PopCorn,"Freshly popped crisp popcorn bowl.",₦1500,vegetarian|gluten-free,true,160
+Specials,Parfait,"Layered creamy yogurt parfait with crunchy granola and fresh fruit.",₦4000,vegetarian,true,170
+Specials,Chicken Sharwarma,"Generous grilled chicken wrap with spiced veggies and creamy house sauce.",₦5500,,true,180
+Bread,Jumbo Bread,"Freshly baked oversized soft bakery loaf.",₦2000,vegetarian,true,10
+Bread,Sardine Bread,"Soft golden loaf baked with savoury sardine filling.",₦1600,,true,20
+Bread,Butter Bread,"Tender, rich bakery loaf finished with butter.",₦1000,vegetarian,true,30
+Bread,Special Bread,"Signature house-baked enriched bakery loaf.",₦2000,vegetarian|signature,true,40
+Bread,Egg Roll,"Golden-fried pastry dough wrapped around a whole boiled egg.",₦700,vegetarian,true,50
+Bread,Round Bread (Small),"Warm small round bakery loaf.",₦300,vegetarian,true,60
+Bread,Burger Bread,"Soft freshly baked sesame burger buns.",₦1500,vegetarian,true,70
+Bread,Round Bread (Large),"Warm large round bakery loaf.",₦600,vegetarian,true,80
+Wines,Small Nines,"Small bottle of Nines wine served chilled.",₦3500,vegetarian|gluten-free,true,10
+Wines,Carlo Rossi,"Classic California table wine bottle.",₦20000,vegetarian|gluten-free,true,20
+Wines,Andre,"Crisp sparkling wine served chilled.",₦22000,vegetarian|gluten-free,true,30
+Wines,The Nines,"Full bottle of The Nines wine.",₦15000,vegetarian|gluten-free,true,40
+Wines,Krupnikas,"Traditional spiced honey liqueur.",₦15000,vegetarian|gluten-free,true,50
+Wines,Jameson Green,"Triple-distilled Irish whiskey bottle.",₦40000,gluten-free|signature,true,60
+Spirits,Shisha,"Aromatic lounge shisha service.",₦5000,,true,10
+Spirits,8PM Honey,"Smooth honey-infused whisky bottle.",₦15000,gluten-free,true,20
+Spirits,Tequila Shot,"Single chilled tequila shot served with lime.",₦2000,gluten-free,true,30
+Spirits,Chelsea (BIG),"Large bottle of Chelsea London Dry Gin.",₦8000,gluten-free,true,40
+Cream,Ivory Cream,"Smooth chilled Ivory Cream liqueur.",₦3500,vegetarian|gluten-free,true,10
+Rice Dishes,Jollof Rice and Goatmeat,"Smoky jollof rice served with tender seasoned goat meat.",₦10500,spicy|signature,true,10
+Rice Dishes,Chinese Fried Rice,"Lightly seasoned wok-tossed rice with mixed vegetables.",₦5500,,true,20
+Rice Dishes,Fried Rice and Goatmeat,"Savory Nigerian fried rice paired with tender spiced goat meat.",₦10500,,true,30
+Rice Dishes,All Rice (White Rice / Fried / Jollof),"Portion of plain white rice, fried rice, or smoky jollof rice.",₦5500,vegetarian,true,40
+Rice Dishes,"White Rice, Stew and Beef","Steamed white rice topped with rich tomato stew and braised beef.",₦11500,gluten-free,true,50
+Rice Dishes,Jollof Rice and Beef,"Smoky jollof rice served with tender braised beef.",₦10500,,true,60
+Rice Dishes,"White Rice, Stew and Goatmeat","Steamed white rice with rich tomato stew and tender goat meat.",₦11500,gluten-free,true,70
+Rice Dishes,Asian Mifan (Chinese Fried Rice),"Signature stir-fried Asian-style rice loaded with seasoned proteins and crisp vegetables.",₦14500,signature,true,80
+Rice Dishes,Fried Rice and Beef,"Seasoned vegetable fried rice served with tender braised beef.",₦10500,,true,90
+Rice Dishes,Caribbean Rice,"Aromatic island-spiced rice finished with herbs and savoury accompaniments.",₦13500,signature,true,100
+Proteins,Peppered Beef,"Tender beef cubes tossed in fiery house ata-rodo pepper sauce and onions.",₦7000,gluten-free|spicy,true,10
+Proteins,Sharwarma,"Spiced grilled meat wrap with shredded cabbage and house sauce.",₦4000,,true,20
+Proteins,Crispy Chicken,"Golden deep-fried spiced chicken platter.",₦15500,signature,true,30
+Proteins,Peppered Chicken,"Succulent chicken pieces glazed in spicy pepper and onion sauce.",₦7000,gluten-free|spicy,true,40
+Proteins,Ugba and Croaker Fish,"Savoury oil bean salad paired with seasoned grilled croaker fish.",₦7500,gluten-free|spicy|signature,true,50
+Proteins,Snail,"Plump spiced snails sautéed in rich pepper and onion sauce.",₦7000,gluten-free|spicy,true,60
+Proteins,Chicken Salad,"Crisp garden greens topped with seasoned grilled chicken and dressing.",₦12000,gluten-free,true,70
+Proteins,Beef,"Well-seasoned braised or fried beef portion.",₦7000,gluten-free,true,80
+Proteins,Croaker Fish,"Seasoned pan-fried or grilled croaker fish portion.",₦7000,gluten-free,true,90
+Proteins,Ice Fish,"Seasoned mackerel fish cooked in savoury house spices.",₦7000,gluten-free,true,100
+Proteins,Chicken Pepper Soup,"Aromatic, deeply spiced Eastern chicken broth simmered with local herbs.",₦7500,gluten-free|spicy|signature,true,110
+Proteins,Goat Meat,"Tender seasoned goat meat portion.",₦7000,gluten-free,true,120
+Proteins,Chicken and Chips,"Crisp golden fries paired with seasoned grilled or fried chicken.",₦10500,,true,130
+Proteins,Classic Burger,"Juicy house-seasoned patty in a toasted bun with crisp lettuce, tomato, and sauce.",₦11000,,true,140

@@ -11,11 +11,11 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
   const normalizedUrl = siteUrl.replace(/\/+$/, "");
   const lowestRate = rooms.reduce(
     (min, room) => Math.min(min, room.ratePerNightNaira),
-    rooms[0]?.ratePerNightNaira ?? 65000,
+    rooms[0]?.ratePerNightNaira ?? 35000,
   );
   const highestRate = rooms.reduce(
     (max, room) => Math.max(max, room.ratePerNightNaira),
-    rooms[0]?.ratePerNightNaira ?? 210000,
+    rooms[0]?.ratePerNightNaira ?? 150000,
   );
 
   return {
@@ -34,12 +34,12 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
         checkoutTime: "12:00+01:00",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "[STREET ADDRESS PLACEHOLDER], Egbu",
-          addressLocality: "Owerri North",
+          streetAddress: "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+          addressLocality: "Owerri",
           addressRegion: "Imo State",
           addressCountry: "NG",
         },
-        telephone: "[+234-000-000-0000]",
+        telephone: "+2348133238280",
         email: "[reservations@brownsugarhotel.com]",
         containsPlace: rooms.map((room) => ({
           "@type": "HotelRoom",
@@ -66,8 +66,8 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
         currenciesAccepted: "NGN",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "[STREET ADDRESS PLACEHOLDER], Egbu",
-          addressLocality: "Owerri North",
+          streetAddress: "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+          addressLocality: "Owerri",
           addressRegion: "Imo State",
           addressCountry: "NG",
         },

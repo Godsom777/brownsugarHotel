@@ -5,7 +5,7 @@ import { getPublicHotelData } from "@/lib/db/public-data";
 export const metadata: Metadata = {
   title: "The Kitchen Menu",
   description:
-    "Explore the all-day menu at Brown Sugar Hotel in Egbu, Owerri North — morning pap & brioche, Ofe Owerri classics, suya grills, desserts, and cocktails in ₦.",
+    "Explore the all-day menu at Brown Sugar Hotel in Owerri — traditional soups & swallow, rice dishes, house specials, proteins, fresh breads, drinks, wines, and spirits in ₦.",
   alternates: {
     canonical: "/menu",
   },

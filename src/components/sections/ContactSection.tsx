@@ -54,7 +54,8 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Address</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    [STREET ADDRESS PLACEHOLDER], Egbu, Owerri North, Imo State, Nigeria
+                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
+                    Nigeria
                   </dd>
                 </div>
 
@@ -64,7 +65,12 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Reception &amp; WhatsApp Desk</span>
                   </dt>
                   <dd className="tabular-price type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    [+234 000 000 0000]
+                    <a
+                      href="tel:+2348133238280"
+                      className="underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-primary)]"
+                    >
+                      08133238280
+                    </a>
                   </dd>
                 </div>
 

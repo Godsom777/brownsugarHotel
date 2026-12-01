@@ -6,12 +6,12 @@ describe("Phase 3 public hotel data hydration & Schema.org JSON-LD", () => {
   it("loads seeded menu categories and rooms via public data helper", async () => {
     const data = await getPublicHotelData();
 
-    expect(data.menu.length).toBeGreaterThanOrEqual(6);
-    expect(data.rooms).toHaveLength(4);
-    expect(data.rooms[0]?.slug).toBe("courtyard-classic");
+    expect(data.menu).toHaveLength(9);
+    expect(data.rooms).toHaveLength(8);
+    expect(data.rooms[0]?.slug).toBe("exclusive");
   });
 
-  it("builds valid Hotel + Restaurant Schema.org graph for Egbu, Owerri North", async () => {
+  it("builds valid Hotel + Restaurant Schema.org graph for Owerri", async () => {
     const { menu, rooms } = await getPublicHotelData();
     const graph = buildHotelJsonLd({
       siteUrl: "https://brownsugarhotel.com/",
@@ -26,10 +26,14 @@ describe("Phase 3 public hotel data hydration & Schema.org JSON-LD", () => {
     const restaurant = graph["@graph"][1];
 
     expect(hotel?.["@type"]).toBe("Hotel");
-    expect(hotel?.address.addressLocality).toBe("Owerri North");
+    expect(hotel?.address.streetAddress).toBe(
+      "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+    );
+    expect(hotel?.address.addressLocality).toBe("Owerri");
     expect(hotel?.address.addressRegion).toBe("Imo State");
+    expect(hotel?.telephone).toBe("+2348133238280");
     expect(hotel?.currenciesAccepted).toBe("NGN");
-    expect(hotel?.containsPlace).toHaveLength(4);
+    expect(hotel?.containsPlace).toHaveLength(8);
 
     expect(restaurant?.["@type"]).toBe("Restaurant");
     expect(restaurant?.hasMenu?.url).toBe("https://brownsugarhotel.com/menu");

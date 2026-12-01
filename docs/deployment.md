@@ -17,7 +17,7 @@
    - `ADMIN_BOOTSTRAP_EMAIL` & `ADMIN_BOOTSTRAP_PASSWORD` (16+ chars, only needed on initial boot)
 4. **Replace Editorial Placeholders Before Public Launch:**
    - Add real property/room/food photography into `public/images/` and swap placeholder plates in `HeroPoster.tsx`, `RoomsSection.tsx`, and `GallerySection.tsx`.
-   - Replace `[STREET ADDRESS PLACEHOLDER]`, `[+234 000 000 0000]`, `[reservations@brownsugarhotel.com]`, and the 4 `[PLACEHOLDER]` room tiers with final confirmed details.
+   - Replace `[reservations@brownsugarhotel.com]` with the final confirmed reservations email address once provisioned.
    - If a commercial _Canela Deck_ web license is acquired, inject licensed `.woff2` files into `public/fonts/licensed/` during CI build (never commit unlicensed font binaries).
 
 ## 2. Database Backups & Restore Verification

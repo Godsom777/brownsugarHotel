@@ -22,7 +22,7 @@ export function RoomsSection({ rooms }: RoomsSectionProps) {
           </div>
           <div className="col-span-4 flex flex-col justify-end lg:col-span-5 lg:col-start-8">
             <Text variant="body" tone="secondary">
-              Four distinct room categories proportioned for business stays in Owerri, weekend
+              Eight distinct room categories proportioned for business stays in Owerri, weekend
               retreats, and extended visits. Rates include 24-hour power, high-speed Wi-Fi, and
               courtyard access.
             </Text>
