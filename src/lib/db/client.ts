@@ -58,7 +58,7 @@ export async function createDatabaseFromUrl(databaseUrl: string): Promise<Manage
   const sql = postgres(databaseUrl, {
     max: 10,
     idle_timeout: 20,
-    connect_timeout: 10,
+    connect_timeout: 2,
   });
 
   const db = drizzlePostgres(sql, { schema });

@@ -48,61 +48,61 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
               </Text>
 
               <dl className="mt-[var(--space-5)] space-y-[var(--space-3)] border-t border-[var(--color-border-subtle)] pt-[var(--space-4)]">
-                  <div>
-                    <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
-                      <Icon name="location" className="text-[var(--color-accent-primary)]" />
-                      <span>Address</span>
-                    </dt>
-                    <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                      [STREET ADDRESS PLACEHOLDER], Egbu, Owerri North, Imo State, Nigeria
-                    </dd>
-                  </div>
+                <div>
+                  <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
+                    <Icon name="location" className="text-[var(--color-accent-primary)]" />
+                    <span>Address</span>
+                  </dt>
+                  <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
+                    [STREET ADDRESS PLACEHOLDER], Egbu, Owerri North, Imo State, Nigeria
+                  </dd>
+                </div>
 
-                    <div>
-                      <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
-                        <Icon name="phone" className="text-[var(--color-accent-primary)]" />
-                        <span>Reception &amp; WhatsApp Desk</span>
-                      </dt>
-                      <dd className="tabular-price type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                        [+234 000 000 0000]
-                      </dd>
-                    </div>
+                <div>
+                  <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
+                    <Icon name="phone" className="text-[var(--color-accent-primary)]" />
+                    <span>Reception &amp; WhatsApp Desk</span>
+                  </dt>
+                  <dd className="tabular-price type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
+                    [+234 000 000 0000]
+                  </dd>
+                </div>
 
-                      <div>
-                        <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
-                          <Icon name="envelope" className="text-[var(--color-accent-primary)]" />
-                          <span>Email</span>
-                        </dt>
-                        <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                          [reservations@brownsugarhotel.com]
-                        </dd>
-                      </div>
+                <div>
+                  <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
+                    <Icon name="envelope" className="text-[var(--color-accent-primary)]" />
+                    <span>Email</span>
+                  </dt>
+                  <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
+                    [reservations@brownsugarhotel.com]
+                  </dd>
+                </div>
 
-                        <div>
-                          <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
-                            <Icon name="clock" className="text-[var(--color-accent-primary)]" />
-                            <span>Hours</span>
-                          </dt>
-                          <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                            Front Desk: 24 Hours · Kitchen &amp; Bar: 07:00 – 23:00 WAT daily
-                          </dd>
-                        </div>
-                      </dl>
-                    </div>
+                <div>
+                  <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
+                    <Icon name="clock" className="text-[var(--color-accent-primary)]" />
+                    <span>Hours</span>
+                  </dt>
+                  <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
+                    Front Desk: 24 Hours · Kitchen &amp; Bar: 07:00 – 23:00 WAT daily
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-                    {/* Hardened Reservation & Event Enquiry Form */}
-                    <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-                      <EnquiryForm
-                        initialFormToken={initialFormToken}
-                        rooms={roomOptions}
-                        initialRoomSlug={initialRoomSlug}
-                        defaultCheckIn={defaultCheckIn}
-                        defaultCheckOut={defaultCheckOut}
-                      />
-                    </div>
-                  </Grid>
-                </Reveal>
-              </Container>
-            </Section>
-            );
+            {/* Hardened Reservation & Event Enquiry Form */}
+            <div className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
+              <EnquiryForm
+                initialFormToken={initialFormToken}
+                rooms={roomOptions}
+                initialRoomSlug={initialRoomSlug}
+                defaultCheckIn={defaultCheckIn}
+                defaultCheckOut={defaultCheckOut}
+              />
+            </div>
+          </Grid>
+        </Reveal>
+      </Container>
+    </Section>
+  );
 }

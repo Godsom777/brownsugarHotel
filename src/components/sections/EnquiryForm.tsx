@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { SELECT_ROOM_EVENT } from "@/components/motion";
 import {
   Badge,
   Button,
@@ -46,10 +47,10 @@ const ENQUIRY_MODES: Array<{
   label: string;
   icon: "bed" | "utensils" | "users";
 }> = [
-  { type: "room", label: "Room Stay", icon: "bed" },
-  { type: "dining", label: "Table Reservation", icon: "utensils" },
-  { type: "event", label: "Private Event", icon: "users" },
-];
+    { type: "room", label: "Room Stay", icon: "bed" },
+    { type: "dining", label: "Table Reservation", icon: "utensils" },
+    { type: "event", label: "Private Event", icon: "users" },
+  ];
 
 export function EnquiryForm({
   initialFormToken,
@@ -79,6 +80,23 @@ export function EnquiryForm({
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [confirmation, setConfirmation] = useState<ConfirmationPayload | null>(null);
+
+  // Respond immediately when a guest clicks "Request Dates" on any room tier
+  useEffect(() => {
+    const handleSelectRoom = (event: Event) => {
+      const detail = (event as CustomEvent<{ roomSlug?: string }>).detail;
+      const requested = detail?.roomSlug;
+      if (requested && rooms.some((r) => r.slug === requested)) {
+        setRoomSlug(requested);
+        setEnquiryType("room");
+        setConfirmation(null);
+        setFormError(null);
+      }
+    };
+
+    window.addEventListener(SELECT_ROOM_EVENT, handleSelectRoom);
+    return () => window.removeEventListener(SELECT_ROOM_EVENT, handleSelectRoom);
+  }, [rooms]);
 
   const selectedRoom = useMemo(
     () => rooms.find((room) => room.slug === roomSlug) ?? null,

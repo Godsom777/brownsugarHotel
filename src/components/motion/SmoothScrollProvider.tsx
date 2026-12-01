@@ -58,7 +58,6 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       autoRaf: false,
       duration: 1.05,
       smoothWheel: true,
-      anchors: true,
       prevent: (node: HTMLElement) => Boolean(node.closest("[data-lenis-prevent]")),
     });
 

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { SectionLink } from "@/components/motion/SectionLink";
 import { cn } from "@/lib/utils/format";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
@@ -61,12 +61,12 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   return (
-    <Link
+    <SectionLink
       href={href}
       className={cn(BASE_BUTTON_CLASS, VARIANT_CLASSES[variant], className)}
       {...props}
     >
       {children}
-    </Link>
+    </SectionLink>
   );
 }

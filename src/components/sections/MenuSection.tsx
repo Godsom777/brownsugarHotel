@@ -49,6 +49,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
     registerGsapPlugins();
     const nodes = listContainerRef.current.querySelectorAll("[data-flip-item]");
     if (nodes.length > 0) {
+      gsap.killTweensOf(nodes);
       flipStateRef.current = Flip.getState(nodes);
     }
   };

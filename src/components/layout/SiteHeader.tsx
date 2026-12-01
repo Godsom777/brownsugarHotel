@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SectionLink } from "@/components/motion";
 import { ButtonLink, Icon } from "@/components/ui";
 import { Container } from "./Grid";
 
@@ -42,12 +43,12 @@ export function SiteHeader() {
             <span className="font-[family-name:var(--font-display)] text-[1.375rem] leading-none tracking-[-0.015em] text-[var(--color-ink-primary)]">
               Brown Sugar
             </span>
-              <span
-                aria-hidden="true"
-                className="type-overline mt-[2px] text-[0.6875rem] text-[var(--color-ink-secondary)]"
-              >
-                Egbu · Owerri North
-              </span>
+            <span
+              aria-hidden="true"
+              className="type-overline mt-[2px] text-[0.6875rem] text-[var(--color-ink-secondary)]"
+            >
+              Egbu · Owerri North
+            </span>
           </Link>
 
           {/* Desktop Editorial Navigation */}
@@ -56,13 +57,13 @@ export function SiteHeader() {
             className="hidden items-center gap-[var(--space-1)] lg:flex"
           >
             {NAV_LINKS.map((item) => (
-              <Link
+              <SectionLink
                 key={item.href}
                 href={item.href}
                 className="type-small inline-flex min-h-[var(--size-touch-min)] items-center px-[var(--space-2)] text-[var(--color-ink-secondary)] transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:text-[var(--color-ink-primary)]"
               >
                 {item.label}
-              </Link>
+              </SectionLink>
             ))}
           </nav>
 
@@ -98,14 +99,14 @@ export function SiteHeader() {
           <Container>
             <nav aria-label="Mobile navigation" className="flex flex-col gap-[var(--space-1)]">
               {NAV_LINKS.map((item) => (
-                <Link
+                <SectionLink
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="type-body inline-flex min-h-[var(--size-touch-min)] items-center border-b border-[var(--color-border-subtle)] text-[var(--color-ink-primary)]"
                 >
                   {item.label}
-                </Link>
+                </SectionLink>
               ))}
               <div className="pt-[var(--space-2)]">
                 <ButtonLink

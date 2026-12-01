@@ -13,7 +13,10 @@ import { seedPlaceholderRooms } from "./seed-rooms";
 
 const globalForDb = globalThis as unknown as {
   __brownsugarFallbackDb?: Promise<ManagedDatabase>;
+  __brownsugarExternalPgRetryAfter?: number;
 };
+
+const EXTERNAL_PG_COOLDOWN_MS = 60_000;
 
 async function getSeededFallbackDb(): Promise<ManagedDatabase> {
   if (!globalForDb.__brownsugarFallbackDb) {
@@ -45,8 +48,14 @@ export async function withAppDatabase<T>(
   operation: (db: AppDatabase) => Promise<T>,
 ): Promise<DatabaseOperationResult<T>> {
   const databaseUrl = process.env.DATABASE_URL;
+  const now = Date.now();
+  const inCooldown =
+    typeof globalForDb.__brownsugarExternalPgRetryAfter === "number" &&
+    now < globalForDb.__brownsugarExternalPgRetryAfter;
+
   const shouldTryExternalPostgres =
     process.env.NODE_ENV !== "test" &&
+    !inCooldown &&
     Boolean(databaseUrl) &&
     !databaseUrl!.startsWith("memory://") &&
     !databaseUrl!.startsWith("pglite://");
@@ -56,12 +65,14 @@ export async function withAppDatabase<T>(
     try {
       managed = await createDatabaseFromUrl(databaseUrl);
       const result = await operation(managed.db);
+      globalForDb.__brownsugarExternalPgRetryAfter = undefined;
       return { result, dataSource: "postgres" };
     } catch {
-      // Fall through cleanly to shared embedded PGlite when local Postgres daemon is offline
+      // Back off external Postgres retries for 60s so offline local dev stays sub-millisecond
+      globalForDb.__brownsugarExternalPgRetryAfter = Date.now() + EXTERNAL_PG_COOLDOWN_MS;
     } finally {
       if (managed) {
-        await managed.close().catch(() => {});
+        await managed.close().catch(() => { });
       }
     }
   }

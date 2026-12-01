@@ -32,6 +32,13 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
     await expect(page.getByText("Ofe Owerri Royal Bowl")).toBeVisible();
     await expect(page.getByText("Showing 3 dishes")).toBeVisible();
 
+    // Clicking "Request Dates" on Caramel Junior Suite selects it immediately in the enquiry form
+    await page
+      .getByRole("link", { name: /Request Dates/i })
+      .nth(2)
+      .click();
+    await expect(page.locator("#enquiry-room")).toHaveValue("caramel-junior-suite");
+
     // Run WCAG 2.2 AA axe audit
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
