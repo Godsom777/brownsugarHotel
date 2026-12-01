@@ -33,18 +33,17 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
       <Container>
         <Reveal>
           <Grid className="items-start">
-            {/* Location & Direct Concierge Details */}
+            {/* Location & Direct Desk Details */}
             <div className="col-span-4 lg:col-span-5">
               <Text variant="overline" tone="accent">
-                Location &amp; Reservations
+                Visit or Call
               </Text>
               <Heading as="h2" level="h1" id="contact-heading" className="mt-[var(--space-2)]">
-                Find us in Egbu, Owerri North.
+                Find us in Egbu, Owerri.
               </Heading>
               <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
-                Tucked away minutes from central Owerri with direct road access toward Sam Mbakwe
-                International Cargo Airport. Contact our reception desk for room dates, airport
-                transfers, or private courtyard dining.
+                Minutes from central Owerri and an easy drive from Sam Mbakwe Airport. Call or send
+                a note for rooms, airport pickups, or a table.
               </Text>
 
               <dl className="mt-[var(--space-5)] space-y-[var(--space-3)] border-t border-[var(--color-border-subtle)] pt-[var(--space-4)]">
@@ -54,15 +53,14 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Address</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
-                    Nigeria
+                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State
                   </dd>
                 </div>
 
                 <div>
                   <dt className="type-overline flex items-center gap-[var(--space-1)] text-[var(--color-ink-secondary)]">
                     <Icon name="phone" className="text-[var(--color-accent-primary)]" />
-                    <span>Reception &amp; WhatsApp Desk</span>
+                    <span>Phone &amp; WhatsApp</span>
                   </dt>
                   <dd className="tabular-price type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
                     <a
@@ -80,7 +78,7 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Email</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    [reservations@brownsugarhotel.com]
+                    reservations@brownsugarhotel.com
                   </dd>
                 </div>
 
@@ -90,7 +88,7 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Hours</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    Front Desk: 24 Hours · Kitchen &amp; Bar: 07:00 – 23:00 WAT daily
+                    Front desk 24/7 · Kitchen 07:00 – 23:00 daily
                   </dd>
                 </div>
               </dl>

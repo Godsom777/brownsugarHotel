@@ -44,7 +44,7 @@ export function AdminLoginForm() {
       className="mx-auto w-full max-w-[28rem] rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-5)]"
     >
       <Text variant="overline" tone="accent">
-        Brown Sugar Hotel · Staff Desk
+        Brown Sugar Hotels and Apartments · Staff Desk
       </Text>
       <Heading as="h1" level="h2" className="mt-[var(--space-1)]">
         Admin Sign In

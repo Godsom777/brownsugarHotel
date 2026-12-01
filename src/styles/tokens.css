@@ -58,7 +58,7 @@
   --container-max: 84rem; /* 1344px */
   --container-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
   --grid-gutter: clamp(1rem, 0.75rem + 1vw, 2rem);
-  --measure-prose: 66ch; /* Strictly within 60–75ch */
+  --measure-prose: 64ch; /* Strictly within 60–75ch */
   --size-touch-min: 2.75rem; /* 44px minimum WCAG 2.2 touch target */
 
   /* --- Crisp Editorial Radii (zero over-rounded cards) --- */
@@ -93,44 +93,46 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
-  /* --- Fluid Modular Type Scale (~1.25 Major Third via clamp()) --- */
-  --text-display: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
-  --leading-display: 1.06;
-  --tracking-display: -0.02em;
+  /* --- Fluid Modular Type Scale (~1.25–1.33 Editorial Progression via clamp()) ---
+   * Optically calibrated for Galink (high-contrast display serif, x-height 0.524)
+   * paired with Aileron (neo-grotesque sans, x-height 0.530, native tabular numerals). */
+  --text-display: clamp(2.25rem, 1.65rem + 2.6vw, 3.875rem);
+  --leading-display: 1.1;
+  --tracking-display: -0.01em;
 
-  --text-h1: clamp(2rem, 1.55rem + 2.2vw, 3.5rem);
-  --leading-h1: 1.1;
-  --tracking-h1: -0.018em;
+  --text-h1: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --leading-h1: 1.14;
+  --tracking-h1: -0.008em;
 
-  --text-h2: clamp(1.625rem, 1.35rem + 1.35vw, 2.5rem);
-  --leading-h2: 1.16;
-  --tracking-h2: -0.012em;
+  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --leading-h2: 1.18;
+  --tracking-h2: -0.005em;
 
-  --text-h3: clamp(1.3125rem, 1.15rem + 0.8vw, 1.875rem);
-  --leading-h3: 1.24;
-  --tracking-h3: -0.008em;
+  --text-h3: clamp(1.25rem, 1.12rem + 0.6vw, 1.6875rem);
+  --leading-h3: 1.26;
+  --tracking-h3: 0em;
 
-  --text-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
-  --leading-h4: 1.32;
-  --tracking-h4: 0em;
+  --text-h4: clamp(1.0625rem, 1.02rem + 0.25vw, 1.25rem);
+  --leading-h4: 1.35;
+  --tracking-h4: -0.01em;
 
-  --text-body-lg: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
-  --leading-body-lg: 1.6;
-  --tracking-body-lg: 0em;
+  --text-body-lg: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --leading-body-lg: 1.62;
+  --tracking-body-lg: -0.005em;
 
-  --text-body: clamp(1rem, 0.98rem + 0.12vw, 1.0625rem);
-  --leading-body: 1.62;
+  --text-body: clamp(1rem, 0.985rem + 0.08vw, 1.03125rem);
+  --leading-body: 1.65;
   --tracking-body: 0em;
 
   --text-small: 0.875rem;
-  --leading-small: 1.5;
+  --leading-small: 1.52;
   --tracking-small: 0.005em;
 
   --text-caption: 0.8125rem;
-  --leading-caption: 1.45;
+  --leading-caption: 1.48;
   --tracking-caption: 0.01em;
 
   --text-overline: 0.75rem;
   --leading-overline: 1.4;
-  --tracking-overline: 0.12em;
+  --tracking-overline: 0.14em;
 }

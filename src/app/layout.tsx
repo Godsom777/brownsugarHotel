@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s — ${NEXT_PUBLIC_SITE_NAME}`,
   },
   description:
-    "Brown Sugar Hotel in Egbu, Owerri North, Imo State — quiet boutique rooms, tactile courtyard hospitality, and an all-day Nigerian & grill kitchen.",
+    "Brown Sugar Hotel & Apartment in Egbu, Owerri — clean rooms, poolside evenings at Sugar's View, and an all-day kitchen.",
   alternates: {
     canonical: "/",
   },
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     siteName: NEXT_PUBLIC_SITE_NAME,
-    title: `${NEXT_PUBLIC_SITE_NAME} — Egbu, Owerri North`,
+    title: `${NEXT_PUBLIC_SITE_NAME} — Egbu, Owerri`,
     description:
-      "Quiet rooms, warm stone, and an all-day kitchen in Egbu, Owerri North, Imo State.",
+      "Clean rooms, poolside evenings at Sugar's View, and good food till late in Owerri.",
   },
   robots: {
     index: true,

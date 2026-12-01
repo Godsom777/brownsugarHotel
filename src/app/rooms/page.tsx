@@ -5,7 +5,7 @@ import { getPublicHotelData } from "@/lib/db/public-data";
 export const metadata: Metadata = {
   title: "Rooms & Suites",
   description:
-    "View boutique rooms and suites at Brown Sugar Hotel, Egbu, Owerri North, Imo State, with nightly rates in Nigerian Naira (₦).",
+    "View boutique rooms and suites at Brown Sugar Hotels and Apartments, Egbu, Owerri North, Imo State, with nightly rates in Nigerian Naira (₦).",
   alternates: {
     canonical: "/rooms",
   },

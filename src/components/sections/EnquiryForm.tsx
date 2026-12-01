@@ -48,8 +48,8 @@ const ENQUIRY_MODES: Array<{
   icon: "bed" | "utensils" | "users";
 }> = [
   { type: "room", label: "Room Stay", icon: "bed" },
-  { type: "dining", label: "Table Reservation", icon: "utensils" },
-  { type: "event", label: "Private Event", icon: "users" },
+  { type: "dining", label: "Table", icon: "utensils" },
+  { type: "event", label: "Event", icon: "users" },
 ];
 
 export function EnquiryForm({
@@ -199,12 +199,11 @@ export function EnquiryForm({
         </Badge>
 
         <Heading as="h3" level="h2" className="mt-[var(--space-2)]">
-          Thank you, {confirmation.guestName}.
+          Thanks, {confirmation.guestName}.
         </Heading>
 
         <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
-          Our reception desk in Egbu, Owerri North has received your request and will reach out
-          shortly to confirm availability and final arrangements.
+          Our front desk has your request and will get back to you shortly to confirm.
         </Text>
 
         <dl className="mt-[var(--space-4)] space-y-[var(--space-2)] border-y border-[var(--color-border-subtle)] py-[var(--space-3)]">
@@ -259,10 +258,10 @@ export function EnquiryForm({
     >
       <div className="border-b border-[var(--color-border-subtle)] pb-[var(--space-3)]">
         <Text variant="overline" tone="accent">
-          Direct Reservation &amp; Event Desk
+          Reservations
         </Text>
         <Heading as="h3" level="h3" className="mt-[var(--space-0-5)]">
-          Request Dates or Reserve a Table
+          Book a room, table, or event
         </Heading>
       </div>
 
@@ -483,8 +482,8 @@ export function EnquiryForm({
 
         <FormField
           id="enquiry-message"
-          label="Special Requests or Notes"
-          hint="Airport pickup from Sam Mbakwe Airport, dietary notes, or arrival time."
+          label="Notes"
+          hint="Arrival time, airport pickup, or anything else we should know."
           error={fieldErrors.message}
           className="sm:col-span-2"
         >
@@ -523,7 +522,7 @@ export function EnquiryForm({
           <Icon name="arrow-right" />
         </Button>
         <Text variant="caption" tone="secondary">
-          No card charged online. Reception confirms availability directly.
+          Pay at the hotel. We&apos;ll confirm your dates directly.
         </Text>
       </div>
     </form>

@@ -24,7 +24,8 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
       {
         "@type": "Hotel",
         "@id": `${normalizedUrl}/#hotel`,
-        name: "Brown Sugar Hotel",
+        name: "Brown Sugar Hotels and Apartments",
+        logo: `${normalizedUrl}/images/brand-logo.svg`,
         url: normalizedUrl,
         description:
           "Boutique hospitality, quiet courtyard rooms, and an all-day kitchen in Egbu, Owerri North, Imo State, Nigeria.",
@@ -59,7 +60,7 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
       {
         "@type": "Restaurant",
         "@id": `${normalizedUrl}/#kitchen`,
-        name: "The Kitchen at Brown Sugar Hotel",
+        name: "The Kitchen at Brown Sugar Hotels and Apartments",
         url: `${normalizedUrl}/menu`,
         servesCuisine: ["Nigerian", "Eastern Nigerian", "Contemporary Grill"],
         priceRange: "₦₦₦",

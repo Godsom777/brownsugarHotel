@@ -1,4 +1,5 @@
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge";
+export { BrandLogo, type BrandLogoProps } from "./BrandLogo";
 export {
   Button,
   ButtonLink,

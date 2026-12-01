@@ -34,7 +34,8 @@ export interface MenuSectionProps {
  */
 export function MenuSection({ categories }: MenuSectionProps) {
   const reducedMotion = usePrefersReducedMotion();
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const defaultCategory = categories[0]?.slug ?? "";
+  const [selectedCategory, setSelectedCategory] = useState<string>(defaultCategory);
   const [selectedTag, setSelectedTag] = useState<DietaryTag | null>(null);
   const [query, setQuery] = useState("");
 
@@ -57,6 +58,9 @@ export function MenuSection({ categories }: MenuSectionProps) {
   const handleCategoryChange = (slug: string) => {
     captureFlipState();
     setSelectedCategory(slug);
+    if (query) {
+      setQuery("");
+    }
   };
 
   const handleTagToggle = (tag: DietaryTag) => {
@@ -71,16 +75,18 @@ export function MenuSection({ categories }: MenuSectionProps) {
 
   const handleResetFilters = () => {
     captureFlipState();
-    setSelectedCategory("all");
     setSelectedTag(null);
     setQuery("");
   };
 
   const filteredCategories = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const activeCategory = categories.some((c) => c.slug === selectedCategory)
+      ? selectedCategory
+      : defaultCategory;
 
     return categories
-      .filter((category) => selectedCategory === "all" || category.slug === selectedCategory)
+      .filter((category) => Boolean(normalizedQuery) || category.slug === activeCategory)
       .map((category) => {
         const matchingItems = category.items.filter((item) => {
           if (selectedTag && !item.dietaryTags.includes(selectedTag)) {
@@ -101,7 +107,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
         };
       })
       .filter((category) => category.items.length > 0);
-  }, [categories, query, selectedCategory, selectedTag]);
+  }, [categories, defaultCategory, query, selectedCategory, selectedTag]);
 
   const totalMatchingItems = useMemo(
     () => filteredCategories.reduce((sum, cat) => sum + cat.items.length, 0),
@@ -139,7 +145,10 @@ export function MenuSection({ categories }: MenuSectionProps) {
     return () => ctx.revert();
   }, [filteredCategories, reducedMotion]);
 
-  const hasActiveFilter = selectedCategory !== "all" || selectedTag !== null || query.trim() !== "";
+  const hasActiveFilter = selectedTag !== null || query.trim() !== "";
+  const activeCategorySlug = categories.some((c) => c.slug === selectedCategory)
+    ? selectedCategory
+    : defaultCategory;
 
   return (
     <Section id="kitchen" polarity="light" spacing="lg" aria-labelledby="kitchen-heading">
@@ -148,14 +157,14 @@ export function MenuSection({ categories }: MenuSectionProps) {
           {/* Sticky Editorial Index & Filters Rail (Cols 1-4) */}
           <aside className="col-span-4 lg:sticky lg:top-[6rem] lg:col-span-4">
             <Text variant="overline" tone="accent">
-              The Kitchen &amp; Cellar
+              The Kitchen
             </Text>
             <Heading as="h2" level="h1" id="kitchen-heading" className="mt-[var(--space-2)]">
-              All-day cooking from Owerri markets and the charcoal grill.
+              Good food, cooked fresh all day.
             </Heading>
             <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
-              Traditional Eastern soups and swallow, smoky rice dishes, peppered proteins, house
-              specials, freshly baked breads, and chilled drinks served in the courtyard or in-room.
+              Local soups, smoky grills, fresh bread, and cold drinks—served in the lounge or sent
+              to your room.
             </Text>
 
             {/* Dish Search Input */}
@@ -173,7 +182,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
                   type="search"
                   value={query}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder="Search dish or ingredient…"
+                  placeholder="Search the menu…"
                   className="pl-[var(--space-5)]"
                 />
               </div>
@@ -189,22 +198,8 @@ export function MenuSection({ categories }: MenuSectionProps) {
                 aria-label="Filter menu by course"
                 className="mt-[var(--space-2)] flex flex-wrap gap-[var(--space-1)]"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === "all"}
-                  onClick={() => handleCategoryChange("all")}
-                  className={cn(
-                    "type-small inline-flex min-h-[var(--size-touch-min)] cursor-pointer items-center rounded-[var(--radius-xs)] border px-[var(--space-2)] transition-colors duration-[var(--duration-fast)]",
-                    selectedCategory === "all"
-                      ? "border-[var(--color-accent-primary)] bg-[var(--color-accent-primary)] text-[var(--color-bg-paper)]"
-                      : "border-[var(--color-border-strong)] bg-transparent text-[var(--color-ink-primary)] hover:border-[var(--color-ink-primary)]",
-                  )}
-                >
-                  All Courses
-                </button>
                 {categories.map((cat) => {
-                  const active = selectedCategory === cat.slug;
+                  const active = activeCategorySlug === cat.slug;
                   return (
                     <button
                       key={cat.slug}
@@ -229,7 +224,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
             {/* Dietary Tag Filters */}
             <div className="mt-[var(--space-4)]">
               <Text variant="overline" tone="secondary">
-                Dietary &amp; Notes
+                Dietary
               </Text>
               <div className="mt-[var(--space-2)] flex flex-wrap gap-[var(--space-1)]">
                 {FILTERABLE_DIETARY.map(({ tag, label }) => {
@@ -283,17 +278,17 @@ export function MenuSection({ categories }: MenuSectionProps) {
             {filteredCategories.length === 0 ? (
               <div className="py-[var(--space-8)] text-center">
                 <Heading as="h3" level="h3">
-                  No dishes match that selection
+                  Nothing matched that.
                 </Heading>
                 <Text variant="body" tone="secondary" className="mx-auto mt-[var(--space-1)]">
-                  Try clearing your search or switching back to all courses.
+                  Clear your search or try another category.
                 </Text>
                 <button
                   type="button"
                   onClick={handleResetFilters}
                   className="type-small mt-[var(--space-3)] inline-flex min-h-[var(--size-touch-min)] cursor-pointer items-center rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] px-[var(--space-3)] font-medium text-[var(--color-ink-primary)] hover:border-[var(--color-ink-primary)]"
                 >
-                  Reset menu view
+                  Clear filters
                 </button>
               </div>
             ) : (
@@ -328,8 +323,8 @@ export function MenuSection({ categories }: MenuSectionProps) {
             )}
 
             <p className="type-caption mt-[var(--space-6)] border-t border-[var(--color-border-subtle)] pt-[var(--space-3)] text-[var(--color-ink-secondary)]">
-              All prices are quoted in Nigerian Naira (₦) inclusive of statutory VAT. Inform our
-              kitchen team of any nut, shellfish, or gluten allergies prior to ordering.
+              All prices in ₦ (VAT included). Let our staff know about any allergies before you
+              order.
             </p>
           </div>
         </Grid>

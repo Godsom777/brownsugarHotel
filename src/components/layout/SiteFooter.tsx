@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Icon, Text } from "@/components/ui";
+import { BrandLogo, Icon, Text } from "@/components/ui";
 import { Container, Grid } from "./Grid";
 
 export function SiteFooter() {
@@ -14,12 +14,15 @@ export function SiteFooter() {
         <Container>
           <Grid className="border-b border-[var(--color-border-on-dark)] pb-[var(--space-8)]">
             <div className="col-span-4 lg:col-span-5">
-              <p className="font-[family-name:var(--font-display)] text-[2rem] leading-tight text-[var(--color-ink-on-dark)]">
-                Brown Sugar Hotel
-              </p>
-              <Text variant="body" tone="muted-dark" className="mt-[var(--space-2)]">
-                A quiet boutique hotel and all-day kitchen in Egbu, Owerri North, Imo State. Warm
-                hardwood, unhurried mornings, and a menu rooted in Eastern Nigerian craft.
+              <Link
+                href="/"
+                aria-label="Brown Sugar Hotel & Apartment Owerri — Home"
+                className="inline-block text-[var(--color-ink-on-dark)] transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:opacity-90"
+              >
+                <BrandLogo aria-hidden={true} className="h-[5.75rem] w-auto" />
+              </Link>
+              <Text variant="body" tone="muted-dark" className="mt-[var(--space-3)]">
+                Clean rooms, good food, and quiet evenings in Egbu, Owerri.
               </Text>
             </div>
 
@@ -77,7 +80,7 @@ export function SiteFooter() {
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="clock" className="text-[var(--color-accent-on-dark)]" />
-                  <span>Reception 24 hrs · Kitchen 07:00–23:00 WAT</span>
+                  <span>Front desk 24/7 · Kitchen 07:00–23:00</span>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="phone" className="text-[var(--color-accent-on-dark)]" />
@@ -90,7 +93,7 @@ export function SiteFooter() {
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="envelope" className="text-[var(--color-accent-on-dark)]" />
-                  <span>[reservations@brownsugarhotel.com]</span>
+                  <span>reservations@brownsugarhotel.com</span>
                 </p>
               </address>
             </div>
@@ -98,10 +101,10 @@ export function SiteFooter() {
 
           <div className="mt-[var(--space-4)] flex flex-col justify-between gap-[var(--space-2)] sm:flex-row sm:items-center">
             <Text variant="caption" tone="muted-dark">
-              © {year} Brown Sugar Hotel, Egbu, Owerri North. All rights reserved.
+              © {year} Brown Sugar Hotel &amp; Apartment, Owerri.
             </Text>
             <Text variant="caption" tone="muted-dark">
-              All rates quoted in Nigerian Naira (₦). Check-in 14:00 · Check-out 12:00 WAT.
+              Prices in ₦ · Check-in 14:00 · Check-out 12:00
             </Text>
           </div>
         </Container>

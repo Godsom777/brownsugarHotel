@@ -1,6 +1,7 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Container, Grid, Section } from "@/components/layout";
 import { usePrefersReducedMotion } from "@/components/motion";
@@ -11,54 +12,53 @@ interface GalleryPlate {
   plateNumber: string;
   title: string;
   caption: string;
-  aspectSpec: string;
+  imageSrc?: string;
+  imageAlt?: string;
   gradient: string;
 }
 
 const GALLERY_PLATES: readonly GalleryPlate[] = [
   {
-    id: "courtyard-dawn",
+    id: "evening-courtyard",
     plateNumber: "01",
-    title: "The Internal Courtyard at Dawn",
-    caption:
-      "[PHOTO PLACEHOLDER] Warm plaster arches, potted palms, and quiet stone seating off the Egbu entrance.",
-    aspectSpec: "16:10 · Exterior Daylight",
+    title: "Evening Courtyard",
+    caption: "Warm lights and a quiet arrival off Egbu-Naze Road.",
+    imageSrc: "/images/hero/exterior-twilight.jpg",
+    imageAlt: "Brown Sugar Hotel exterior and courtyard illuminated at dusk",
     gradient: "linear-gradient(135deg, #2b1d15 0%, #5c3419 52%, #18110d 100%)",
   },
   {
-    id: "kitchen-hearth",
+    id: "sugars-view",
     plateNumber: "02",
-    title: "The Kitchen & Grill Pass",
-    caption:
-      "[PHOTO PLACEHOLDER] Charcoal-grilled barbecue fish, peppered proteins, and fresh Eastern soups served hot.",
-    aspectSpec: "16:10 · Culinary Craft",
+    title: "Sugar's View",
+    caption: "Poolside tables, open air, and cold drinks after work.",
+    imageSrc: "/images/hero/sugars-view-pool.jpg",
+    imageAlt: "Sugar's View two-level poolside lounge at Brown Sugar Hotel",
     gradient: "linear-gradient(135deg, #3c2214 0%, #8a491c 48%, #1e1510 100%)",
   },
   {
-    id: "cane-bar",
+    id: "bar-lounge",
     plateNumber: "03",
-    title: "The Bar & Evening Lounge",
-    caption:
-      "[PHOTO PLACEHOLDER] Chilled wines, fine spirits, snooker table, and low-lit timber joinery after dusk.",
-    aspectSpec: "16:10 · Evening Ambience",
+    title: "The Bar & Lounge",
+    caption: "Sit down for a hot meal or unwind over drinks.",
+    imageSrc: "/images/hero/dining-lounge.jpg",
+    imageAlt: "Brown Sugar Hotel interior bar and marble dining tables",
     gradient: "linear-gradient(145deg, #18110d 0%, #422719 58%, #261a14 100%)",
   },
   {
-    id: "suite-linen",
+    id: "rooms-suites",
     plateNumber: "04",
-    title: "Suite Joinery & Natural Cotton Linen",
-    caption:
-      "[PHOTO PLACEHOLDER] Hand-finished Nigerian teak headboards, terrazzo basins, and acoustic daylight glazing.",
-    aspectSpec: "16:10 · Suite Detail",
+    title: "Rooms & Suites",
+    caption: "Fresh cotton linens, cool air, and a quiet night's sleep.",
+    imageSrc: "/images/rooms/prestige-3.jpg",
+    imageAlt: "Guest suite bedroom with backlit tufted headboard at Brown Sugar Hotel",
     gradient: "linear-gradient(125deg, #4b3325 0%, #2c1e16 60%, #18110d 100%)",
   },
   {
-    id: "bakery-table",
+    id: "kitchen-bakery",
     plateNumber: "05",
-    title: "Fresh Bakery & All-Day Table",
-    caption:
-      "[PHOTO PLACEHOLDER] Warm jumbo, butter, and sardine breads alongside hearty rice dishes and house specials.",
-    aspectSpec: "16:10 · All-Day Service",
+    title: "From the Kitchen",
+    caption: "Warm bread, peppered grills, and hot Owerri soups served daily.",
     gradient: "linear-gradient(135deg, #6d3c1a 0%, #3a2316 55%, #1e1510 100%)",
   },
 ];
@@ -104,7 +104,7 @@ export function GallerySection() {
         <Grid className="items-end">
           <div className="col-span-4 lg:col-span-6">
             <Text variant="overline" tone="accent-dark">
-              Property &amp; Table Gallery
+              Gallery
             </Text>
             <Heading
               as="h2"
@@ -112,7 +112,7 @@ export function GallerySection() {
               id="gallery-heading"
               className="mt-[var(--space-2)] text-[var(--color-ink-on-dark)]"
             >
-              Spaces shaped by timber, plaster, and warm light.
+              Inside Brown Sugar.
             </Heading>
           </div>
 
@@ -129,7 +129,7 @@ export function GallerySection() {
                 type="button"
                 onClick={scrollPrev}
                 disabled={!canScrollPrev}
-                aria-label="Previous gallery plate"
+                aria-label="Previous gallery photo"
                 className="inline-flex min-h-[var(--size-touch-min)] min-w-[var(--size-touch-min)] cursor-pointer items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-border-on-dark)] text-[var(--color-ink-on-dark)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-on-dark)] hover:text-[var(--color-accent-on-dark)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Icon name="chevron-left" />
@@ -138,7 +138,7 @@ export function GallerySection() {
                 type="button"
                 onClick={scrollNext}
                 disabled={!canScrollNext}
-                aria-label="Next gallery plate"
+                aria-label="Next gallery photo"
                 className="inline-flex min-h-[var(--size-touch-min)] min-w-[var(--size-touch-min)] cursor-pointer items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-border-on-dark)] text-[var(--color-ink-on-dark)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-on-dark)] hover:text-[var(--color-accent-on-dark)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Icon name="chevron-right" />
@@ -152,7 +152,7 @@ export function GallerySection() {
           ref={emblaRef}
           role="region"
           aria-roledescription="carousel"
-          aria-label="Brown Sugar Hotel photography plates"
+          aria-label="Brown Sugar Hotel photo gallery"
           className="mt-[var(--space-6)] overflow-hidden"
         >
           <div className="-ml-[var(--space-3)] flex">
@@ -163,18 +163,29 @@ export function GallerySection() {
               >
                 <div
                   className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-xs)] border border-[var(--color-border-on-dark)] p-[var(--space-4)]"
-                  style={{ background: plate.gradient }}
+                  style={plate.imageSrc ? undefined : { background: plate.gradient }}
                 >
-                  <div className="flex h-full flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="tabular-price type-overline text-[var(--color-accent-on-dark)]">
-                        Plate {plate.plateNumber}
-                      </span>
-                      <span className="type-caption text-[var(--color-ink-muted-on-dark)]">
-                        {plate.aspectSpec}
-                      </span>
-                    </div>
-                    <p className="type-caption max-w-[44ch] border-t border-[var(--color-border-on-dark)] pt-[var(--space-2)] text-[var(--color-ink-muted-on-dark)]">
+                  {plate.imageSrc ? (
+                    <>
+                      <Image
+                        src={plate.imageSrc}
+                        alt={plate.imageAlt ?? plate.title}
+                        fill
+                        sizes="(max-width: 640px) 88vw, (max-width: 1024px) 72vw, 58vw"
+                        quality={90}
+                        className="object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#120c09]/85 via-transparent to-[#120c09]/30"
+                      />
+                    </>
+                  ) : null}
+                  <div className="relative z-10 flex h-full flex-col justify-between">
+                    <span className="tabular-price type-overline text-[var(--color-accent-on-dark)]">
+                      {plate.plateNumber}
+                    </span>
+                    <p className="type-caption max-w-[44ch] border-t border-[var(--color-ink-on-dark)]/20 pt-[var(--space-2)] text-[var(--color-ink-on-dark)]/90">
                       {plate.caption}
                     </p>
                   </div>

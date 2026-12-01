@@ -10,6 +10,9 @@ const isDev = process.env.NODE_ENV === "development";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    qualities: [70, 75, 90],
+  },
   serverExternalPackages: ["@electric-sql/pglite"],
   turbopack: {
     root: import.meta.dirname,

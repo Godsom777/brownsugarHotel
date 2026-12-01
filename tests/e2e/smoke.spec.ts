@@ -23,7 +23,7 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: /Quiet rooms, warm stone, and a table set till late/i,
+        name: /Your Quiet Stay\s*in Owerri\./i,
       }),
     ).toBeVisible();
 
@@ -76,6 +76,7 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
   test("renders dedicated /menu and /rooms SEO routes cleanly", async ({ page }) => {
     const menuRes = await page.goto("/menu");
     expect(menuRes?.status()).toBe(200);
+    await page.getByRole("tab", { name: "Specials" }).click();
     await expect(page.getByText("Brown Sugar Platter (for 3–5)")).toBeVisible();
 
     const roomsRes = await page.goto("/rooms");

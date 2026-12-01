@@ -1,21 +1,16 @@
 import localFont from "next/font/local";
 
 /**
- * Self-hosted Display Serif (Pairing B fallback: Newsreader SIL OFL 1.1).
- * Drop-in replacement path when a commercial Canela Deck web license is active:
- * place licensed WOFF2 files in `public/fonts/licensed/` (git-ignored) and update `src`.
+ * Self-hosted Display Serif (Galink Regular — expressive high-contrast editorial serif).
+ * Note: Galink carries a 1001Fonts Free For Personal Use license (see `public/fonts/fallback/GALINK-EULA.txt`);
+ * obtain a commercial web license from the author prior to live commercial deployment.
  */
 export const displayFont = localFont({
   src: [
     {
-      path: "../../public/fonts/fallback/Newsreader-Variable-Latin.woff2",
-      weight: "300 400",
+      path: "../../public/fonts/fallback/Galink.ttf",
+      weight: "400",
       style: "normal",
-    },
-    {
-      path: "../../public/fonts/fallback/Newsreader-Variable-Latin-Italic.woff2",
-      weight: "300 400",
-      style: "italic",
     },
   ],
   variable: "--font-display",
@@ -26,20 +21,21 @@ export const displayFont = localFont({
 });
 
 /**
- * Self-hosted UI & Menu Sans (Satoshi — Indian Type Foundry Free Font License).
- * Served as official unaltered WOFF2 files per ITF FFL.txt.
- * Includes native Nigerian Naira sign (₦, U+20A6) and OpenType tabular lining numerals (tnum/lnum).
+ * Self-hosted UI & Body Sans (Aileron — CC0 1.0 Public Domain neo-grotesque).
+ * Features native tabular lining numerals (fixed digit advance widths across 0–9)
+ * and crisp legibility across body prose, navigation, and menu ledgers.
+ * Aileron-SemiBold covers weights 500–600 to prevent faux-bolding on `font-medium` utilities.
  */
 export const sansFont = localFont({
   src: [
     {
-      path: "../../public/fonts/fallback/Satoshi-Regular.woff2",
+      path: "../../public/fonts/fallback/Aileron-Regular.otf",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/fallback/Satoshi-Medium.woff2",
-      weight: "500",
+      path: "../../public/fonts/fallback/Aileron-SemiBold.otf",
+      weight: "500 600",
       style: "normal",
     },
   ],
@@ -47,5 +43,5 @@ export const sansFont = localFont({
   display: "swap",
   preload: true,
   adjustFontFallback: "Arial",
-  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+  fallback: ["Helvetica Neue", "Arial", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
