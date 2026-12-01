@@ -1,0 +1,103 @@
+import Link from "next/link";
+import { Icon, Text } from "@/components/ui";
+import { Container, Grid } from "./Grid";
+
+export function SiteFooter() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer
+      data-polarity="dark"
+      className="surface-grain border-t border-[var(--color-border-on-dark)] bg-[var(--color-bg-espresso)] py-[var(--space-10)] text-[var(--color-ink-on-dark)]"
+    >
+      <div className="relative z-10">
+        <Container>
+          <Grid className="border-b border-[var(--color-border-on-dark)] pb-[var(--space-8)]">
+            <div className="col-span-4 lg:col-span-5">
+              <p className="font-[family-name:var(--font-display)] text-[2rem] leading-tight text-[var(--color-ink-on-dark)]">
+                Brown Sugar Hotel
+              </p>
+              <Text variant="body" tone="muted-dark" className="mt-[var(--space-2)]">
+                A quiet boutique hotel and all-day kitchen in Egbu, Owerri North, Imo State. Warm
+                hardwood, unhurried mornings, and a menu rooted in Eastern Nigerian craft.
+              </Text>
+            </div>
+
+            <div className="col-span-4 md:col-span-4 lg:col-span-3 lg:col-start-7">
+              <Text variant="overline" tone="accent-dark">
+                Explore
+              </Text>
+              <ul className="mt-[var(--space-2)] flex flex-col gap-[var(--space-1)]">
+                <li>
+                  <Link
+                    href="/rooms"
+                    className="type-small inline-flex min-h-[var(--size-touch-min)] items-center text-[var(--color-ink-muted-on-dark)] hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    Rooms &amp; Suites
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/menu"
+                    className="type-small inline-flex min-h-[var(--size-touch-min)] items-center text-[var(--color-ink-muted-on-dark)] hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    The Kitchen Menu
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/#gallery"
+                    className="type-small inline-flex min-h-[var(--size-touch-min)] items-center text-[var(--color-ink-muted-on-dark)] hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    Property Gallery
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/#contact"
+                    className="type-small inline-flex min-h-[var(--size-touch-min)] items-center text-[var(--color-ink-muted-on-dark)] hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    Location &amp; Enquiries
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-4 md:col-span-4 lg:col-span-3">
+              <Text variant="overline" tone="accent-dark">
+                Address &amp; Hours
+              </Text>
+              <address className="type-small mt-[var(--space-2)] space-y-[var(--space-1)] not-italic text-[var(--color-ink-muted-on-dark)]">
+                <p className="flex items-start gap-[var(--space-1)]">
+                  <Icon name="location" className="mt-[4px] text-[var(--color-accent-on-dark)]" />
+                  <span>[STREET ADDRESS PLACEHOLDER], Egbu, Owerri North, Imo State, Nigeria</span>
+                </p>
+                <p className="flex items-center gap-[var(--space-1)]">
+                  <Icon name="clock" className="text-[var(--color-accent-on-dark)]" />
+                  <span>Reception 24 hrs · Kitchen 07:00–23:00 WAT</span>
+                </p>
+                <p className="flex items-center gap-[var(--space-1)]">
+                  <Icon name="phone" className="text-[var(--color-accent-on-dark)]" />
+                  <span>[+234 000 000 0000]</span>
+                </p>
+                <p className="flex items-center gap-[var(--space-1)]">
+                  <Icon name="envelope" className="text-[var(--color-accent-on-dark)]" />
+                  <span>[reservations@brownsugarhotel.com]</span>
+                </p>
+              </address>
+            </div>
+          </Grid>
+
+          <div className="mt-[var(--space-4)] flex flex-col justify-between gap-[var(--space-2)] sm:flex-row sm:items-center">
+            <Text variant="caption" tone="muted-dark">
+              © {year} Brown Sugar Hotel, Egbu, Owerri North. All rights reserved.
+            </Text>
+            <Text variant="caption" tone="muted-dark">
+              All rates quoted in Nigerian Naira (₦). Check-in 14:00 · Check-out 12:00 WAT.
+            </Text>
+          </div>
+        </Container>
+      </div>
+    </footer>
+  );
+}

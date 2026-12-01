@@ -1,0 +1,2 @@
+# Place licensed WOFF2 files here locally or via CI secrets.
+# Unlicensed font binaries must NEVER be committed to git (enforced by .gitignore and scripts/check-assets.mjs).

@@ -1,0 +1,136 @@
+/* ==========================================================================
+ * Brown Sugar Hotel — Design Tokens ("Cane, Molasses & Warm Linen")
+ * Single source of truth mapped into Tailwind v4 via @theme in globals.css.
+ * Zero magic numbers permitted in component styles.
+ * ========================================================================== */
+
+:root {
+  /* --- Colour Palette: Light Editorial Polarity --- */
+  --color-bg-canvas: #faf5ed; /* Warm Cream */
+  --color-bg-paper: #fffdf9; /* Alabaster Cane */
+  --color-bg-subtle: #f1e7d8; /* Toasted Linen */
+
+  --color-ink-primary: #1e1510; /* Espresso (16.5:1 on Cream) */
+  --color-ink-secondary: #594336; /* Roasted Umber (8.48:1 on Cream) */
+
+  --color-accent-primary: #9a521e; /* Burnt Caramel (5.37:1 on Cream; 5.74:1 w/ Alabaster text) */
+  --color-accent-hover: #7d4015; /* Deepened Caramel (7.4:1 on Cream) */
+  --color-accent-subtle: #f3e2cf; /* Soft Caramel Wash */
+
+  --color-border-subtle: #dccdbe; /* Raw Cane Hairline */
+  --color-border-strong: #b69e89; /* Aged Linen Rule */
+
+  /* --- Colour Palette: Evening / Dark Editorial Polarity --- */
+  --color-bg-espresso: #18110d; /* Deep Espresso */
+  --color-bg-molasses: #261a14; /* Dark Molasses */
+  --color-ink-on-dark: #faf5ed; /* Warm Cream (17.2:1 on Espresso) */
+  --color-ink-muted-on-dark: #c9b8a6; /* Spun Sugar (9.6:1 on Espresso) */
+  --color-accent-on-dark: #d89555; /* Demerara Amber (7.43:1 on Espresso) */
+  --color-border-on-dark: #3e2d24; /* Charred Cane Hairline */
+
+  /* --- Semantic Status Tokens (WCAG 2.2 AA verified on Warm Cream) --- */
+  --color-status-sage: #2e5a3c; /* 7.6:1 on Cream */
+  --color-status-sage-bg: #e8f0ea;
+  --color-status-ochre: #8c5319; /* 5.8:1 on Cream */
+  --color-status-ochre-bg: #f6eadb;
+  --color-status-claret: #8b2626; /* 7.2:1 on Cream */
+  --color-status-claret-bg: #f6e4e4;
+
+  /* --- Interactive Focus Rings --- */
+  --color-focus-ring: #9a521e;
+  --color-focus-ring-dark: #d89555;
+
+  /* --- Spatial Rhythm: Strict 8pt Base Grid --- */
+  --space-0: 0rem;
+  --space-0-5: 0.25rem; /* 4px — optical badge padding / hairline offset only */
+  --space-1: 0.5rem; /* 8px */
+  --space-2: 1rem; /* 16px */
+  --space-3: 1.5rem; /* 24px */
+  --space-4: 2rem; /* 32px */
+  --space-5: 2.5rem; /* 40px */
+  --space-6: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-10: 5rem; /* 80px */
+  --space-12: 6rem; /* 96px */
+  --space-16: 8rem; /* 128px */
+
+  /* --- Layout & Interactive Dimensions --- */
+  --container-max: 84rem; /* 1344px */
+  --container-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  --grid-gutter: clamp(1rem, 0.75rem + 1vw, 2rem);
+  --measure-prose: 66ch; /* Strictly within 60–75ch */
+  --size-touch-min: 2.75rem; /* 44px minimum WCAG 2.2 touch target */
+
+  /* --- Crisp Editorial Radii (zero over-rounded cards) --- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+
+  /* --- Tactile Elevation (no heavy drop shadows) --- */
+  --shadow-none: none;
+  --shadow-hairline: 0 1px 0 0 var(--color-border-subtle);
+  --shadow-subtle: 0 4px 16px -4px rgb(30 21 16 / 0.08);
+
+  /* --- Z-Index Scale --- */
+  --z-base: 0;
+  --z-grain: 5;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-skip: 100;
+
+  /* --- Motion Durations (strictly 200–600ms for UI transitions) --- */
+  --duration-fast: 220ms;
+  --duration-normal: 360ms;
+  --duration-editorial: 450ms;
+  --duration-slow: 600ms;
+
+  /* --- Named Motion Easings --- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* --- Fluid Modular Type Scale (~1.25 Major Third via clamp()) --- */
+  --text-display: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
+  --leading-display: 1.06;
+  --tracking-display: -0.02em;
+
+  --text-h1: clamp(2rem, 1.55rem + 2.2vw, 3.5rem);
+  --leading-h1: 1.1;
+  --tracking-h1: -0.018em;
+
+  --text-h2: clamp(1.625rem, 1.35rem + 1.35vw, 2.5rem);
+  --leading-h2: 1.16;
+  --tracking-h2: -0.012em;
+
+  --text-h3: clamp(1.3125rem, 1.15rem + 0.8vw, 1.875rem);
+  --leading-h3: 1.24;
+  --tracking-h3: -0.008em;
+
+  --text-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --leading-h4: 1.32;
+  --tracking-h4: 0em;
+
+  --text-body-lg: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --leading-body-lg: 1.6;
+  --tracking-body-lg: 0em;
+
+  --text-body: clamp(1rem, 0.98rem + 0.12vw, 1.0625rem);
+  --leading-body: 1.62;
+  --tracking-body: 0em;
+
+  --text-small: 0.875rem;
+  --leading-small: 1.5;
+  --tracking-small: 0.005em;
+
+  --text-caption: 0.8125rem;
+  --leading-caption: 1.45;
+  --tracking-caption: 0.01em;
+
+  --text-overline: 0.75rem;
+  --leading-overline: 1.4;
+  --tracking-overline: 0.12em;
+}

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Licensed commercial font binaries (never commit unlicensed fonts; inject in build or local dev only when licensed)
+public/fonts/licensed/*
+!public/fonts/licensed/.gitkeep
+
+# Local databases / temp artifacts
+*.sqlite
+*.sqlite-journal
+*.db
+backups/
+.vercel/
+.turbo/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.pem
+*.tsbuildinfo
+next-env.d.ts

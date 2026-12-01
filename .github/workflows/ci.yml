@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_APP_URL: "https://brownsugarhotel.com"
+  NEXT_PUBLIC_SITE_NAME: "Brown Sugar Hotel"
+  DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/brownsugar_ci"
+  SESSION_SECRET: "ci-session-secret-minimum-32-characters-long-value"
+  CSRF_SECRET: "ci-csrf-secret-minimum-32-characters-long-value-01"
+  RATE_LIMIT_MAX_REQUESTS: "10"
+  RATE_LIMIT_WINDOW_SECONDS: "60"
+
+jobs:
+  quality-and-build:
+    name: Audit, Lint, Typecheck, Test & Budgets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Security vulnerability audit
+        run: npm audit --audit-level=high
+
+      - name: Check asset, font license & pinning policies
+        run: npm run check:assets
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint code
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm run test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify JS & 3D asset performance budgets
+        run: npm run check:budgets
+
+  e2e-and-a11y:
+    name: E2E, WCAG 2.2 AA & Web Vitals Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: quality-and-build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build production app
+        run: npm run build
+
+      - name: Run Playwright E2E, a11y & CLS/LCP checks
+        run: npm run test:e2e
