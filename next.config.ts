@@ -1,9 +1,5 @@
 import type { NextConfig } from "next";
-import { getServerEnv } from "./src/lib/env/server";
 import { getStaticSecurityHeaders } from "./src/lib/security/headers";
-
-// Fail fast at build/startup if required environment variables are missing or invalid.
-getServerEnv();
 
 const isDev = process.env.NODE_ENV === "development";
 
