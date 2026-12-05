@@ -55,10 +55,15 @@ export async function createDatabaseFromUrl(databaseUrl: string): Promise<Manage
     };
   }
 
+  const isLocalHost = databaseUrl.includes("localhost") || databaseUrl.includes("127.0.0.1");
+  const sslDisabled = databaseUrl.includes("sslmode=disable");
+
   const sql = postgres(databaseUrl, {
-    max: 10,
+    max: process.env.VERCEL ? 3 : 10,
     idle_timeout: 20,
-    connect_timeout: 2,
+    connect_timeout: 10,
+    prepare: false,
+    ssl: isLocalHost || sslDisabled ? false : "require",
   });
 
   const db = drizzlePostgres(sql, { schema });

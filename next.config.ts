@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     qualities: [70, 75, 90],
   },
   serverExternalPackages: ["@electric-sql/pglite"],
+  outputFileTracingIncludes: {
+    "/*": ["./data/**/*", "./drizzle/**/*"],
+  },
   turbopack: {
     root: import.meta.dirname,
   },

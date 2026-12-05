@@ -14,21 +14,28 @@ import { seedPlaceholderRooms } from "./seed-rooms";
 const globalForDb = globalThis as unknown as {
   __brownsugarFallbackDb?: Promise<ManagedDatabase>;
   __brownsugarExternalPgRetryAfter?: number;
+  __brownsugarExternalPgReady?: boolean;
 };
 
 const EXTERNAL_PG_COOLDOWN_MS = 60_000;
+
+async function initializeDatabaseSchemaAndSeed(managed: ManagedDatabase): Promise<void> {
+  const newlyApplied = await runMigrations(managed);
+  if (newlyApplied.length > 0) {
+    const seedCsv = readFileSync(join(process.cwd(), "data", "menu-seed.csv"), "utf8");
+    await importMenuCsv(managed.db, seedCsv, {
+      actorEmail: "system-seed@brownsugarhotel.com",
+    });
+    await seedPlaceholderRooms(managed.db);
+  }
+  await ensureBootstrapAdmin(managed.db);
+}
 
 async function getSeededFallbackDb(): Promise<ManagedDatabase> {
   if (!globalForDb.__brownsugarFallbackDb) {
     globalForDb.__brownsugarFallbackDb = (async () => {
       const managed = await createInMemoryDatabase();
-      await runMigrations(managed);
-      const seedCsv = readFileSync(join(process.cwd(), "data", "menu-seed.csv"), "utf8");
-      await importMenuCsv(managed.db, seedCsv, {
-        actorEmail: "system-seed@brownsugarhotel.com",
-      });
-      await seedPlaceholderRooms(managed.db);
-      await ensureBootstrapAdmin(managed.db);
+      await initializeDatabaseSchemaAndSeed(managed);
       return managed;
     })();
   }
@@ -64,6 +71,10 @@ export async function withAppDatabase<T>(
     let managed: ManagedDatabase | null = null;
     try {
       managed = await createDatabaseFromUrl(databaseUrl);
+      if (!globalForDb.__brownsugarExternalPgReady) {
+        await initializeDatabaseSchemaAndSeed(managed);
+        globalForDb.__brownsugarExternalPgReady = true;
+      }
       const result = await operation(managed.db);
       globalForDb.__brownsugarExternalPgRetryAfter = undefined;
       return { result, dataSource: "postgres" };
