@@ -8,6 +8,8 @@ export interface SecurityHeader {
   value: string;
 }
 
+
+/*** */
 /**
  * Generates a cryptographically random base64 nonce per request.
  */
