@@ -70,9 +70,9 @@ export function SiteHeader() {
           {/* Official Brand Emblem (standalone — never paired with adjacent brand text) */}
           <Link
             href="/"
-            aria-label="Brown Sugar Hotel & Apartment Owerri — Home"
             className="inline-flex min-h-[var(--size-touch-min)] items-center text-[var(--color-ink-primary)] transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:opacity-80"
           >
+            <span className="sr-only">Brown Sugar Hotel &amp; Apartment Owerri — Home</span>
             <BrandLogo aria-hidden={true} className="h-[2.65rem] w-auto sm:h-[2.9rem]" />
           </Link>
 

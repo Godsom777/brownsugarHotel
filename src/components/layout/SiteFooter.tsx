@@ -16,9 +16,9 @@ export function SiteFooter() {
             <div className="col-span-4 lg:col-span-5">
               <Link
                 href="/"
-                aria-label="Brown Sugar Hotel & Apartment Owerri — Home"
                 className="inline-block text-[var(--color-ink-on-dark)] transition-opacity duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:opacity-90"
               >
+                <span className="sr-only">Brown Sugar Hotel &amp; Apartment Owerri — Home</span>
                 <BrandLogo aria-hidden={true} className="h-[5.75rem] w-auto" />
               </Link>
               <Text variant="body" tone="muted-dark" className="mt-[var(--space-3)]">
