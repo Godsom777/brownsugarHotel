@@ -23,6 +23,22 @@ describe("environment variable validation", () => {
     expect(server.RATE_LIMIT_WINDOW_SECONDS).toBe(60);
   });
 
+  it("defaults omitted public variables and normalizes bare domains", () => {
+    const fallback = parseClientEnv({});
+    expect(fallback.NEXT_PUBLIC_APP_URL).toBe("https://brownsugarhotel.com");
+    expect(fallback.NEXT_PUBLIC_SITE_NAME).toBe("Brown Sugar Hotel");
+
+    const normalized = parseClientEnv({
+      NEXT_PUBLIC_APP_URL: "brownsugarhotel.com",
+    });
+    expect(normalized.NEXT_PUBLIC_APP_URL).toBe("https://brownsugarhotel.com");
+
+    const vercelFallback = parseClientEnv({
+      VERCEL_PROJECT_PRODUCTION_URL: "brownsugarhotel.com",
+    });
+    expect(vercelFallback.NEXT_PUBLIC_APP_URL).toBe("https://brownsugarhotel.com");
+  });
+
   it("rejects malformed NEXT_PUBLIC_APP_URL", () => {
     expect(() =>
       parseClientEnv({
