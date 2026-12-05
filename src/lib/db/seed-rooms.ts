@@ -18,7 +18,7 @@ export interface RoomSeedEntry {
 
 /**
  * Confirmed room categories and nightly ₦ rates for Brown Sugar Hotel
- * (Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri).
+ * (Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri).
  */
 export const HOTEL_ROOMS: readonly RoomSeedEntry[] = [
   {

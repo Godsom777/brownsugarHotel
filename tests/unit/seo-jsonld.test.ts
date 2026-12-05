@@ -27,7 +27,7 @@ describe("Phase 3 public hotel data hydration & Schema.org JSON-LD", () => {
 
     expect(hotel?.["@type"]).toBe("Hotel");
     expect(hotel?.address.streetAddress).toBe(
-      "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+      "Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
     );
     expect(hotel?.address.addressLocality).toBe("Owerri");
     expect(hotel?.address.addressRegion).toBe("Imo State");

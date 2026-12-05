@@ -74,13 +74,13 @@ export function SiteFooter() {
                 <p className="flex items-start gap-[var(--space-1)]">
                   <Icon name="location" className="mt-[4px] text-[var(--color-accent-on-dark)]" />
                   <span>
-                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
+                    Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
                     Nigeria
                   </span>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="clock" className="text-[var(--color-accent-on-dark)]" />
-                  <span>Front desk 24/7 · Kitchen 07:00–23:00</span>
+                  <span>Front desk 24/7 · Kitchen 24hrs</span>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="phone" className="text-[var(--color-accent-on-dark)]" />

@@ -53,7 +53,7 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Address</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State
+                    Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State
                   </dd>
                 </div>
 
@@ -88,7 +88,7 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Hours</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    Front desk 24/7 · Kitchen 07:00 – 23:00 daily
+                    Front desk 24/7 · Kitchen 24hrs
                   </dd>
                 </div>
               </dl>

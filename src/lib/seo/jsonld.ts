@@ -35,7 +35,7 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
         checkoutTime: "12:00+01:00",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+          streetAddress: "Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
           addressLocality: "Owerri",
           addressRegion: "Imo State",
           addressCountry: "NG",
@@ -67,7 +67,7 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
         currenciesAccepted: "NGN",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Plot 5 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
+          streetAddress: "Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
           addressLocality: "Owerri",
           addressRegion: "Imo State",
           addressCountry: "NG",
