@@ -62,13 +62,33 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <Icon name="phone" className="text-[var(--color-accent-primary)]" />
                     <span>Phone &amp; WhatsApp</span>
                   </dt>
-                  <dd className="tabular-price type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    <a
-                      href="tel:+2348133238280"
-                      className="underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-primary)]"
-                    >
-                      08133238280
-                    </a>
+                  <dd className="tabular-price type-body mt-[var(--space-0-5)] space-y-[var(--space-0-5)] text-[var(--color-ink-primary)]">
+                    <div>
+                      <a
+                        href="tel:+2348133238280"
+                        className="underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-primary)]"
+                      >
+                        08133238280
+                      </a>
+                    </div>
+                    <div>
+                      To talk to a Manager call -{" "}
+                      <a
+                        href="tel:+2348088853119"
+                        className="underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-primary)]"
+                      >
+                        08088853119
+                      </a>
+                    </div>
+                    <div>
+                      Or for Complaints -{" "}
+                      <a
+                        href="tel:+2348111233311"
+                        className="underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-primary)]"
+                      >
+                        08111233311
+                      </a>
+                    </div>
                   </dd>
                 </div>
 

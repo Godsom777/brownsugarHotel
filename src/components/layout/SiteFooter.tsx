@@ -91,6 +91,30 @@ export function SiteFooter() {
                     08133238280
                   </a>
                 </p>
+                <p className="flex items-start gap-[var(--space-1)]">
+                  <Icon name="phone" className="mt-[4px] text-[var(--color-accent-on-dark)]" />
+                  <span>
+                    To talk to a Manager call -{" "}
+                    <a
+                      href="tel:+2348088853119"
+                      className="tabular-price hover:text-[var(--color-ink-on-dark)]"
+                    >
+                      08088853119
+                    </a>
+                  </span>
+                </p>
+                <p className="flex items-start gap-[var(--space-1)]">
+                  <Icon name="phone" className="mt-[4px] text-[var(--color-accent-on-dark)]" />
+                  <span>
+                    Or for Complaints -{" "}
+                    <a
+                      href="tel:+2348111233311"
+                      className="tabular-price hover:text-[var(--color-ink-on-dark)]"
+                    >
+                      08111233311
+                    </a>
+                  </span>
+                </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="envelope" className="text-[var(--color-accent-on-dark)]" />
                   <span>reservations@brownsugarhotel.com</span>
