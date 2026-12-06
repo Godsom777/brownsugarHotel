@@ -13,7 +13,11 @@ import { RoomPhotoFrame } from "./RoomPhotoFrame";
  */
 const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
   exclusive: ["/images/rooms/exclusive.jpg"],
-  premium: ["/images/rooms/premium.jpg", "/images/rooms/deluxe.jpg", "/images/rooms/superior.jpg"],
+  premium: [
+    "/images/rooms/premium.jpg",
+    "/images/rooms/deluxe.jpg",
+    "/images/rooms/superior.jpg",
+  ],
   deluxe: [],
   superior: ["/images/rooms/platinum.jpg", "/images/rooms/prestige-2.jpg"],
   platinum: ["/images/rooms/prestige-1.jpg"],
