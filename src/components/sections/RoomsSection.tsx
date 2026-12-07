@@ -5,25 +5,30 @@ import type { PublicRoom } from "@/lib/db/public-data";
 import { RoomPhotoFrame } from "./RoomPhotoFrame";
 
 /**
- * Verified room-to-photo mapping (filenames reflect original upload order,
- * reassigned to their confirmed room categories):
- * - deluxe.jpg & superior.jpg -> Premium
- * - platinum.jpg & prestige-2.jpg -> Superior
- * - prestige-1.jpg -> Platinum
+ * Room photos by category slug. The first entry is the lead image (a bed shot).
+ * Categories not listed here show the "photo coming soon" frame.
  */
 const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
-  exclusive: ["/images/rooms/exclusive.jpg"],
   premium: [
-    "/images/rooms/premium.jpg",
-    "/images/rooms/deluxe.jpg",
-    "/images/rooms/superior.jpg",
+    "/images/rooms/premium-2.jpg",
+    "/images/rooms/premium-1.jpg",
+    "/images/rooms/premium-3.jpg",
   ],
-  deluxe: [],
-  superior: ["/images/rooms/platinum.jpg", "/images/rooms/prestige-2.jpg"],
-  platinum: ["/images/rooms/prestige-1.jpg"],
-  "prestige-1": [],
-  "prestige-2": [],
-  "prestige-3": ["/images/rooms/prestige-3.jpg"],
+  deluxe: [
+    "/images/rooms/deluxe-3.jpg",
+    "/images/rooms/deluxe-2.jpg",
+    "/images/rooms/deluxe-1.jpg",
+  ],
+  superior: [
+    "/images/rooms/superior-2.jpg",
+    "/images/rooms/superior-1.jpg",
+    "/images/rooms/superior-3.jpg",
+  ],
+  platinum: [
+    "/images/rooms/platinum-2.jpg",
+    "/images/rooms/platinum-1.jpg",
+    "/images/rooms/platinum-3.jpg",
+  ],
 };
 
 export interface RoomsSectionProps {

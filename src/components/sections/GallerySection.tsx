@@ -50,8 +50,8 @@ const GALLERY_PLATES: readonly GalleryPlate[] = [
     plateNumber: "04",
     title: "Rooms & Suites",
     caption: "Fresh cotton linens, cool air, and a quiet night's sleep.",
-    imageSrc: "/images/rooms/prestige-3.jpg",
-    imageAlt: "Guest suite bedroom with backlit tufted headboard at Brown Sugar Hotel",
+    imageSrc: "/images/rooms/platinum-2.jpg",
+    imageAlt: "Platinum room bedroom with backlit headboard at Brown Sugar Hotel",
     gradient: "linear-gradient(125deg, #4b3325 0%, #2c1e16 60%, #18110d 100%)",
   },
   {
