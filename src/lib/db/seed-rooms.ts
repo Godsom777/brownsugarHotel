@@ -164,16 +164,16 @@ export const HOTEL_ROOMS: readonly RoomSeedEntry[] = [
   {
     slug: "prestige-3",
     name: "Prestige 3",
-    tagline: "Our largest suite with maximum space and privacy.",
+    tagline: "Our two-bedroom apartment, with maximum space and privacy.",
     description:
-      "Private reception lounge, dining area, super king bedroom, and dedicated front-desk support throughout your stay.",
+      "A two-bedroom apartment with a private lounge, dining area, and dedicated front-desk support throughout your stay.",
     capacityGuests: 4,
     sizeSqm: 85,
-    bedConfig: "1 Super King Bed + Executive Suite",
+    bedConfig: "2-Bedroom Apartment",
     ratePerNightNaira: 150000,
     amenities: [
       "Private lounge & dining area",
-      "Super king master bedroom",
+      "Two bedrooms",
       "Dual-vanity bath suite",
       "Priority kitchen, bar & transfers",
       "24-hour power & AC",
