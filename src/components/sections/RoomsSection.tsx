@@ -29,6 +29,14 @@ const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
     "/images/rooms/platinum-1.jpg",
     "/images/rooms/platinum-3.jpg",
   ],
+  "prestige-3": [
+    "/images/rooms/prestige-3-1.jpg",
+    "/images/rooms/prestige-3-2.jpg",
+    "/images/rooms/prestige-3-3.jpg",
+    "/images/rooms/prestige-3-4.jpg",
+    "/images/rooms/prestige-3-5.jpg",
+    "/images/rooms/prestige-3-6.jpg",
+  ],
 };
 
 export interface RoomsSectionProps {
