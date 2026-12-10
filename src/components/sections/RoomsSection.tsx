@@ -29,6 +29,11 @@ const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
     "/images/rooms/platinum-1.jpg",
     "/images/rooms/platinum-3.jpg",
   ],
+  "prestige-1": [
+    "/images/rooms/prestige-1-1.jpg",
+    "/images/rooms/prestige-1-2.jpg",
+    "/images/rooms/prestige-1-3.jpg",
+  ],
   "prestige-3": [
     "/images/rooms/prestige-3-1.jpg",
     "/images/rooms/prestige-3-2.jpg",

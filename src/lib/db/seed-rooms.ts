@@ -124,12 +124,12 @@ export const HOTEL_ROOMS: readonly RoomSeedEntry[] = [
   {
     slug: "prestige-1",
     name: "Prestige 1",
-    tagline: "King bedroom with a separate sitting lounge.",
+    tagline: "A one-bedroom apartment with a king bedroom and separate sitting lounge.",
     description:
-      "A quiet king bedroom paired with a separate lounge—ideal for hosting a quick meeting or dinner in.",
+      "A one-bedroom apartment pairing a quiet king bedroom with a separate sitting lounge—ideal for hosting a quick meeting or dinner in.",
     capacityGuests: 3,
     sizeSqm: 54,
-    bedConfig: "1 King Bed + Lounge",
+    bedConfig: "1-Bedroom Apartment",
     ratePerNightNaira: 90000,
     amenities: [
       "Separate living lounge",

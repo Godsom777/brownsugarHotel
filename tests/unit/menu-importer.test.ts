@@ -20,7 +20,11 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
 
   it("applies SQL migrations idempotently", async () => {
     const firstRun = await runMigrations(managed);
-    expect(firstRun).toEqual(["0000_initial_schema.sql", "0001_prestige_3_two_bedroom.sql"]);
+    expect(firstRun).toEqual([
+      "0000_initial_schema.sql",
+      "0001_prestige_3_two_bedroom.sql",
+      "0002_prestige_1_one_bedroom.sql",
+    ]);
 
     const secondRun = await runMigrations(managed);
     expect(secondRun).toEqual([]);
