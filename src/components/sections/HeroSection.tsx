@@ -17,9 +17,9 @@ interface HeroScene {
 const HERO_SCENES = [
   {
     id: "exterior",
-    label: "Hotel exterior at dusk",
-    src: "/images/hero/exterior-twilight.jpg",
-    alt: "Brown Sugar Hotel exterior at dusk with illuminated stonework and courtyard reflections",
+    label: "Hotel exterior and courtyard",
+    src: "/images/hero/exterior-daytime.jpg",
+    alt: "Brown Sugar Hotel exterior facade with stonework, blue walls, and paved courtyard under a clear sky",
     objectPosition: "50% 42%",
   },
   {
