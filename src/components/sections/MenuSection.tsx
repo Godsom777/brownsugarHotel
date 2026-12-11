@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
+import Image from "next/image";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Container, Grid, Section } from "@/components/layout";
 import {
@@ -22,6 +23,40 @@ const FILTERABLE_DIETARY: Array<{ tag: DietaryTag; label: string }> = [
   { tag: "spicy", label: "Spiced" },
 ];
 
+interface KitchenPhoto {
+  src: string;
+  label: string;
+  alt: string;
+}
+
+const KITCHEN_PHOTOS: readonly KitchenPhoto[] = [
+  {
+    src: "/images/kitchen/kitchen-spread.jpg",
+    label: "All-Day Kitchen Spread",
+    alt: "Spread of freshly cooked Nigerian dishes including jollof rice, spiced chicken, coleslaw, and soup at Brown Sugar Kitchen",
+  },
+  {
+    src: "/images/kitchen/owerri-soup.jpg",
+    label: "Owerri Soup & Swallow",
+    alt: "Freshly prepared Nigerian vegetable soup served hot with swallow at Brown Sugar Kitchen",
+  },
+  {
+    src: "/images/kitchen/jollof-rice.jpg",
+    label: "Jollof Rice, Chicken & Plantain",
+    alt: "Plate of jollof rice with spiced chicken, fried plantain, and coleslaw at Brown Sugar Kitchen",
+  },
+  {
+    src: "/images/kitchen/fried-rice.jpg",
+    label: "Fried Rice, Chicken & Plantain",
+    alt: "Plate of vegetable fried rice with spiced chicken, fried plantain, and coleslaw at Brown Sugar Kitchen",
+  },
+  {
+    src: "/images/kitchen/noodles-omelette.jpg",
+    label: "Stir-Fried Noodles & Omelette",
+    alt: "Stir-fried noodles topped with vegetable omelette and fried plantain at Brown Sugar Kitchen",
+  },
+];
+
 export interface MenuSectionProps {
   categories: MenuCategoryWithItems[];
 }
@@ -38,6 +73,12 @@ export function MenuSection({ categories }: MenuSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(defaultCategory);
   const [selectedTag, setSelectedTag] = useState<DietaryTag | null>(null);
   const [query, setQuery] = useState("");
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+  const activePhoto = KITCHEN_PHOTOS[activePhotoIndex % KITCHEN_PHOTOS.length]!;
+  const showPrevPhoto = () =>
+    setActivePhotoIndex((prev) => (prev - 1 + KITCHEN_PHOTOS.length) % KITCHEN_PHOTOS.length);
+  const showNextPhoto = () => setActivePhotoIndex((prev) => (prev + 1) % KITCHEN_PHOTOS.length);
 
   const listContainerRef = useRef<HTMLDivElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
@@ -270,62 +311,113 @@ export function MenuSection({ categories }: MenuSectionProps) {
             </div>
           </aside>
 
-          {/* Editorial Menu Ledger Sheet (Cols 5-12) */}
-          <div
-            ref={listContainerRef}
-            className="col-span-4 rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-4)] md:col-span-8 md:p-[var(--space-6)] lg:col-span-7 lg:col-start-6"
-          >
-            {filteredCategories.length === 0 ? (
-              <div className="py-[var(--space-8)] text-center">
-                <Heading as="h3" level="h3">
-                  Nothing matched that.
-                </Heading>
-                <Text variant="body" tone="secondary" className="mx-auto mt-[var(--space-1)]">
-                  Clear your search or try another category.
-                </Text>
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="type-small mt-[var(--space-3)] inline-flex min-h-[var(--size-touch-min)] cursor-pointer items-center rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] px-[var(--space-3)] font-medium text-[var(--color-ink-primary)] hover:border-[var(--color-ink-primary)]"
-                >
-                  Clear filters
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-[var(--space-6)]">
-                {filteredCategories.map((category) => (
-                  <div key={category.slug} data-flip-item data-flip-id={`cat-${category.slug}`}>
-                    <div className="flex items-baseline justify-between border-b border-[var(--color-ink-primary)] pb-[var(--space-1)]">
-                      <Heading as="h3" level="h3">
-                        {category.name}
-                      </Heading>
-                      <span className="tabular-price type-caption text-[var(--color-ink-secondary)]">
-                        {String(category.items.length).padStart(2, "0")} items
-                      </span>
-                    </div>
+          {/* Kitchen Photography & Editorial Menu Ledger Sheet (Cols 5-12) */}
+          <div className="col-span-4 space-y-[var(--space-4)] md:col-span-8 lg:col-span-7 lg:col-start-6">
+            <figure className="group relative aspect-[3/2] w-full overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border-strong)]/60 bg-[var(--color-bg-molasses)] text-[var(--color-ink-on-dark)]">
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                quality={90}
+                className="object-cover transition-transform duration-[var(--duration-slow)] ease-[var(--ease-editorial)] group-hover:scale-[1.02]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120c09]/70 via-transparent to-[#120c09]/20"
+              />
+              <div className="relative z-10 flex h-full flex-col justify-between p-[var(--space-3)]">
+                <div className="flex items-center justify-between">
+                  <span className="tabular-price type-overline rounded-[var(--radius-xs)] bg-[var(--color-bg-espresso)]/80 px-[var(--space-1)] py-[var(--space-0-5)] text-[var(--color-accent-on-dark)] backdrop-blur-sm">
+                    From the Kitchen
+                  </span>
+                  <span className="tabular-price type-caption rounded-[var(--radius-xs)] bg-[var(--color-bg-espresso)]/80 px-[var(--space-1)] py-[var(--space-0-5)] text-[var(--color-ink-on-dark)] backdrop-blur-sm">
+                    {activePhotoIndex + 1} / {KITCHEN_PHOTOS.length}
+                  </span>
+                </div>
 
-                    <div className="mt-[var(--space-1)]">
-                      {category.items.map((item) => (
-                        <div key={item.slug} data-flip-item data-flip-id={`item-${item.slug}`}>
-                          <MenuRow
-                            name={item.name}
-                            description={item.description}
-                            priceNaira={item.priceNaira}
-                            dietaryTags={item.dietaryTags}
-                            isAvailable={item.isAvailable}
-                          />
-                        </div>
-                      ))}
-                    </div>
+                <div className="flex items-end justify-between gap-[var(--space-2)]">
+                  <figcaption className="type-small rounded-[var(--radius-xs)] bg-[var(--color-bg-espresso)]/80 px-[var(--space-2)] py-[var(--space-1)] font-medium text-[var(--color-ink-on-dark)] backdrop-blur-sm">
+                    {activePhoto.label}
+                  </figcaption>
+                  <div className="flex items-center gap-[var(--space-1)]">
+                    <button
+                      type="button"
+                      onClick={showPrevPhoto}
+                      aria-label="Previous kitchen dish photo"
+                      className="inline-flex min-h-[var(--size-touch-min)] min-w-[var(--size-touch-min)] cursor-pointer items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-border-on-dark)] bg-[var(--color-bg-espresso)]/80 text-[var(--color-ink-on-dark)] backdrop-blur-sm transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-on-dark)] hover:text-[var(--color-accent-on-dark)]"
+                    >
+                      <Icon name="chevron-left" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={showNextPhoto}
+                      aria-label="Next kitchen dish photo"
+                      className="inline-flex min-h-[var(--size-touch-min)] min-w-[var(--size-touch-min)] cursor-pointer items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-border-on-dark)] bg-[var(--color-bg-espresso)]/80 text-[var(--color-ink-on-dark)] backdrop-blur-sm transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent-on-dark)] hover:text-[var(--color-accent-on-dark)]"
+                    >
+                      <Icon name="chevron-right" />
+                    </button>
                   </div>
-                ))}
+                </div>
               </div>
-            )}
+            </figure>
 
-            <p className="type-caption mt-[var(--space-6)] border-t border-[var(--color-border-subtle)] pt-[var(--space-3)] text-[var(--color-ink-secondary)]">
-              All prices in ₦ (VAT included). Let our staff know about any allergies before you
-              order.
-            </p>
+            <div
+              ref={listContainerRef}
+              className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-4)] md:p-[var(--space-6)]"
+            >
+              {filteredCategories.length === 0 ? (
+                <div className="py-[var(--space-8)] text-center">
+                  <Heading as="h3" level="h3">
+                    Nothing matched that.
+                  </Heading>
+                  <Text variant="body" tone="secondary" className="mx-auto mt-[var(--space-1)]">
+                    Clear your search or try another category.
+                  </Text>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="type-small mt-[var(--space-3)] inline-flex min-h-[var(--size-touch-min)] cursor-pointer items-center rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] px-[var(--space-3)] font-medium text-[var(--color-ink-primary)] hover:border-[var(--color-ink-primary)]"
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-[var(--space-6)]">
+                  {filteredCategories.map((category) => (
+                    <div key={category.slug} data-flip-item data-flip-id={`cat-${category.slug}`}>
+                      <div className="flex items-baseline justify-between border-b border-[var(--color-ink-primary)] pb-[var(--space-1)]">
+                        <Heading as="h3" level="h3">
+                          {category.name}
+                        </Heading>
+                        <span className="tabular-price type-caption text-[var(--color-ink-secondary)]">
+                          {String(category.items.length).padStart(2, "0")} items
+                        </span>
+                      </div>
+
+                      <div className="mt-[var(--space-1)]">
+                        {category.items.map((item) => (
+                          <div key={item.slug} data-flip-item data-flip-id={`item-${item.slug}`}>
+                            <MenuRow
+                              name={item.name}
+                              description={item.description}
+                              priceNaira={item.priceNaira}
+                              dietaryTags={item.dietaryTags}
+                              isAvailable={item.isAvailable}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <p className="type-caption mt-[var(--space-6)] border-t border-[var(--color-border-subtle)] pt-[var(--space-3)] text-[var(--color-ink-secondary)]">
+                All prices in ₦ (VAT included). Let our staff know about any allergies before you
+                order.
+              </p>
+            </div>
           </div>
         </Grid>
       </Container>

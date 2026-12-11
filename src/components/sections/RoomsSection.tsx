@@ -9,10 +9,16 @@ import { RoomPhotoFrame } from "./RoomPhotoFrame";
  * Categories not listed here show the "photo coming soon" frame.
  */
 const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
+  exclusive: [
+    "/images/rooms/exclusive-1.jpg",
+    "/images/rooms/exclusive-2.jpg",
+    "/images/rooms/exclusive-3.jpg",
+  ],
   premium: [
-    "/images/rooms/premium-2.jpg",
     "/images/rooms/premium-1.jpg",
+    "/images/rooms/premium-2.jpg",
     "/images/rooms/premium-3.jpg",
+    "/images/rooms/premium-4.jpg",
   ],
   deluxe: [
     "/images/rooms/deluxe-3.jpg",
@@ -20,19 +26,28 @@ const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
     "/images/rooms/deluxe-1.jpg",
   ],
   superior: [
-    "/images/rooms/superior-2.jpg",
     "/images/rooms/superior-1.jpg",
+    "/images/rooms/superior-2.jpg",
     "/images/rooms/superior-3.jpg",
+    "/images/rooms/superior-4.jpg",
   ],
   platinum: [
-    "/images/rooms/platinum-2.jpg",
     "/images/rooms/platinum-1.jpg",
+    "/images/rooms/platinum-2.jpg",
     "/images/rooms/platinum-3.jpg",
+    "/images/rooms/platinum-4.jpg",
   ],
   "prestige-1": [
     "/images/rooms/prestige-1-1.jpg",
     "/images/rooms/prestige-1-2.jpg",
     "/images/rooms/prestige-1-3.jpg",
+    "/images/rooms/prestige-1-4.jpg",
+  ],
+  "prestige-2": [
+    "/images/rooms/prestige-2-1.jpg",
+    "/images/rooms/prestige-2-2.jpg",
+    "/images/rooms/prestige-2-3.jpg",
+    "/images/rooms/prestige-2-4.jpg",
   ],
   "prestige-3": [
     "/images/rooms/prestige-3-1.jpg",
@@ -64,7 +79,7 @@ export function RoomsSection({ rooms }: RoomsSectionProps) {
           <div className="col-span-4 flex flex-col justify-end lg:col-span-5 lg:col-start-8">
             <Text variant="body" tone="secondary">
               Eight room tiers for work trips, weekends, and long stays. 24-hour power and fast
-              Wi-Fi come standard.
+              Wi-Fi come standard, with complimentary Breakfast on all room tiers!.
             </Text>
           </div>
         </Grid>

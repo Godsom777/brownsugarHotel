@@ -50,8 +50,8 @@ const GALLERY_PLATES: readonly GalleryPlate[] = [
     plateNumber: "04",
     title: "Rooms & Suites",
     caption: "Fresh cotton linens, cool air, and a quiet night's sleep.",
-    imageSrc: "/images/rooms/platinum-2.jpg",
-    imageAlt: "Platinum room bedroom with backlit headboard at Brown Sugar Hotel",
+    imageSrc: "/images/rooms/platinum-1.jpg",
+    imageAlt: "Platinum executive king bedroom with ambient lighting at Brown Sugar Hotel",
     gradient: "linear-gradient(125deg, #4b3325 0%, #2c1e16 60%, #18110d 100%)",
   },
   {
@@ -59,6 +59,8 @@ const GALLERY_PLATES: readonly GalleryPlate[] = [
     plateNumber: "05",
     title: "From the Kitchen",
     caption: "Warm bread, peppered grills, and hot Owerri soups served daily.",
+    imageSrc: "/images/kitchen/owerri-soup.jpg",
+    imageAlt: "Freshly cooked Owerri vegetable soup served hot with swallow at Brown Sugar Kitchen",
     gradient: "linear-gradient(135deg, #6d3c1a 0%, #3a2316 55%, #1e1510 100%)",
   },
 ];
