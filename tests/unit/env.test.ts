@@ -27,6 +27,12 @@ describe("environment variable validation", () => {
     const fallback = parseClientEnv({});
     expect(fallback.NEXT_PUBLIC_APP_URL).toBe("https://brownsugarhotel.com");
     expect(fallback.NEXT_PUBLIC_SITE_NAME).toBe("Brown Sugar Hotel");
+    expect(fallback.NEXT_PUBLIC_WHATSAPP_NUMBER).toBe("2348088853119");
+
+    const localWa = parseClientEnv({
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "08088853119",
+    });
+    expect(localWa.NEXT_PUBLIC_WHATSAPP_NUMBER).toBe("2348088853119");
 
     const normalized = parseClientEnv({
       NEXT_PUBLIC_APP_URL: "brownsugarhotel.com",

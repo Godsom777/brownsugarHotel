@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion";
 import { Heading, Icon, Text } from "@/components/ui";
 import type { PublicRoom } from "@/lib/db/public-data";
 import { getTodayIsoWat } from "@/lib/enquiries/schema";
+import { getClientEnv } from "@/lib/env/client";
 import { getServerEnv } from "@/lib/env/server";
 import { createFormToken } from "@/lib/security/abuse";
 import { EnquiryForm } from "./EnquiryForm";
@@ -14,6 +15,7 @@ export interface ContactSectionProps {
 
 export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) {
   const { CSRF_SECRET } = getServerEnv();
+  const { NEXT_PUBLIC_WHATSAPP_NUMBER } = getClientEnv();
   const initialFormToken = createFormToken(CSRF_SECRET);
 
   const today = new Date();
@@ -122,6 +124,7 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                 initialRoomSlug={initialRoomSlug}
                 defaultCheckIn={defaultCheckIn}
                 defaultCheckOut={defaultCheckOut}
+                whatsAppNumber={NEXT_PUBLIC_WHATSAPP_NUMBER}
               />
             </div>
           </Grid>

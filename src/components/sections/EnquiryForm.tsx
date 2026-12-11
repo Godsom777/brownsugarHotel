@@ -16,7 +16,18 @@ import {
 } from "@/components/ui";
 import type { EnquiryType } from "@/lib/db/schema";
 import { calculateNights } from "@/lib/enquiries/schema";
+import {
+  buildWhatsAppUrl,
+  DEFAULT_WHATSAPP_NUMBER,
+  formatEnquiryDate,
+  formatWhatsAppDisplayNumber,
+  formatWhatsAppEnquiryMessage,
+  isMobileHandsetDevice,
+  QR_NOTES_MAX_LENGTH,
+  type WhatsAppEnquiryDetails,
+} from "@/lib/enquiries/whatsapp";
 import { cn, formatNaira } from "@/lib/utils/format";
+import { copyTextToClipboard, WhatsAppQrModal } from "./WhatsAppQrModal";
 
 export interface EnquiryRoomOption {
   slug: string;
@@ -31,6 +42,7 @@ export interface EnquiryFormProps {
   initialRoomSlug?: string;
   defaultCheckIn: string;
   defaultCheckOut: string;
+  whatsAppNumber?: string;
 }
 
 interface ConfirmationPayload {
@@ -38,8 +50,16 @@ interface ConfirmationPayload {
   enquiryType: EnquiryType;
   guestName: string;
   roomName: string | null;
+  checkInDate: string | null;
+  checkOutDate: string | null;
   nights: number | null;
+  guestsCount: number;
   estimatedTotalNaira: number | null;
+  fullWhatsAppMessage: string;
+  whatsAppUrl: string;
+  qrWhatsAppUrl: string;
+  notesTruncatedInQr: boolean;
+  isMobileDevice: boolean;
 }
 
 const ENQUIRY_MODES: Array<{
@@ -58,6 +78,7 @@ export function EnquiryForm({
   initialRoomSlug,
   defaultCheckIn,
   defaultCheckOut,
+  whatsAppNumber = DEFAULT_WHATSAPP_NUMBER,
 }: EnquiryFormProps) {
   const validInitialRoom =
     initialRoomSlug && rooms.some((r) => r.slug === initialRoomSlug)
@@ -80,6 +101,13 @@ export function EnquiryForm({
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [confirmation, setConfirmation] = useState<ConfirmationPayload | null>(null);
+  const [qrModalOpen, setQrModalOpen] = useState(false);
+  const [copiedSummary, setCopiedSummary] = useState(false);
+
+  const displayWhatsAppNumber = useMemo(
+    () => formatWhatsAppDisplayNumber(whatsAppNumber),
+    [whatsAppNumber],
+  );
 
   // Respond immediately when a guest clicks "Request Dates" on any room tier
   useEffect(() => {
@@ -90,6 +118,7 @@ export function EnquiryForm({
         setRoomSlug(requested);
         setEnquiryType("room");
         setConfirmation(null);
+        setQrModalOpen(false);
         setFormError(null);
       }
     };
@@ -169,14 +198,65 @@ export function EnquiryForm({
         setFormToken(payload.nextFormToken);
       }
 
-      setConfirmation({
-        referenceCode: payload.referenceCode ?? "BSH-RECEIVED",
-        enquiryType: payload.enquiryType ?? enquiryType,
-        guestName: payload.guestName ?? guestName,
-        roomName: payload.roomName ?? null,
-        nights: payload.nights ?? null,
-        estimatedTotalNaira: payload.estimatedTotalNaira ?? null,
+      const referenceCode = payload.referenceCode ?? "BSH-RECEIVED";
+      const resolvedEnquiryType = payload.enquiryType ?? enquiryType;
+      const resolvedGuestName = payload.guestName ?? guestName.trim();
+      const resolvedRoomName =
+        payload.roomName ?? (resolvedEnquiryType === "room" ? (selectedRoom?.name ?? null) : null);
+      const resolvedCheckIn = checkInDate || null;
+      const resolvedCheckOut = resolvedEnquiryType === "room" ? checkOutDate || null : null;
+      const resolvedGuestsCount = Number(guestsCount);
+      const resolvedNights = payload.nights ?? null;
+      const resolvedEstimate = payload.estimatedTotalNaira ?? null;
+
+      const whatsAppDetails: WhatsAppEnquiryDetails = {
+        referenceCode,
+        enquiryType: resolvedEnquiryType,
+        guestName: resolvedGuestName,
+        guestPhone: guestPhone.trim(),
+        guestEmail: guestEmail.trim(),
+        roomName: resolvedRoomName,
+        roomRatePerNightNaira:
+          resolvedEnquiryType === "room" ? (selectedRoom?.ratePerNightNaira ?? null) : null,
+        checkInDate: resolvedCheckIn,
+        checkOutDate: resolvedCheckOut,
+        nights: resolvedNights,
+        guestsCount: resolvedGuestsCount,
+        estimatedTotalNaira: resolvedEstimate,
+        message: message.trim(),
+      };
+
+      const fullWhatsAppMessage = formatWhatsAppEnquiryMessage(whatsAppDetails);
+      const qrWhatsAppMessage = formatWhatsAppEnquiryMessage(whatsAppDetails, {
+        maxNotesLength: QR_NOTES_MAX_LENGTH,
       });
+      const whatsAppUrl = buildWhatsAppUrl(fullWhatsAppMessage, whatsAppNumber);
+      const qrWhatsAppUrl = buildWhatsAppUrl(qrWhatsAppMessage, whatsAppNumber);
+      const isMobileDevice = isMobileHandsetDevice();
+
+      setConfirmation({
+        referenceCode,
+        enquiryType: resolvedEnquiryType,
+        guestName: resolvedGuestName,
+        roomName: resolvedRoomName,
+        checkInDate: resolvedCheckIn,
+        checkOutDate: resolvedCheckOut,
+        nights: resolvedNights,
+        guestsCount: resolvedGuestsCount,
+        estimatedTotalNaira: resolvedEstimate,
+        fullWhatsAppMessage,
+        whatsAppUrl,
+        qrWhatsAppUrl,
+        notesTruncatedInQr: qrWhatsAppMessage !== fullWhatsAppMessage,
+        isMobileDevice,
+      });
+
+      if (isMobileDevice) {
+        setQrModalOpen(false);
+        window.location.assign(whatsAppUrl);
+      } else {
+        setQrModalOpen(true);
+      }
     } catch {
       setFormError(
         "Network interruption while sending your enquiry. Please try again or call our Egbu front desk.",
@@ -187,66 +267,149 @@ export function EnquiryForm({
   };
 
   if (confirmation) {
+    const formattedCheckIn = formatEnquiryDate(confirmation.checkInDate);
+    const formattedCheckOut = formatEnquiryDate(confirmation.checkOutDate);
+
+    const handleCopyFromSummary = async () => {
+      const ok = await copyTextToClipboard(confirmation.fullWhatsAppMessage);
+      if (ok) {
+        setCopiedSummary(true);
+        window.setTimeout(() => setCopiedSummary(false), 2500);
+      }
+    };
+
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-4)] md:p-[var(--space-6)]"
-      >
-        <Badge tone="sage">
-          <Icon name="check" />
-          <span>Enquiry Recorded</span>
-        </Badge>
+      <>
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-4)] md:p-[var(--space-6)]"
+        >
+          <Badge tone="sage">
+            <Icon name="check" />
+            <span>Enquiry Recorded</span>
+          </Badge>
 
-        <Heading as="h3" level="h2" className="mt-[var(--space-2)]">
-          Thanks, {confirmation.guestName}.
-        </Heading>
+          <Heading as="h3" level="h2" className="mt-[var(--space-2)]">
+            Thanks, {confirmation.guestName}.
+          </Heading>
 
-        <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
-          Our front desk has your request and will get back to you shortly to confirm.
-        </Text>
+          <Text variant="body" tone="secondary" className="mt-[var(--space-2)]">
+            {confirmation.isMobileDevice
+              ? `Your request has been logged with our desk. If WhatsApp did not open automatically, tap below to send your details to ${displayWhatsAppNumber}.`
+              : `Your request has been logged with our desk. Scan the WhatsApp QR code on your phone or open WhatsApp Web to send your details directly to ${displayWhatsAppNumber}.`}
+          </Text>
 
-        <dl className="mt-[var(--space-4)] space-y-[var(--space-2)] border-y border-[var(--color-border-subtle)] py-[var(--space-3)]">
-          <div className="flex items-baseline justify-between gap-[var(--space-2)]">
-            <dt className="type-overline text-[var(--color-ink-secondary)]">Reference</dt>
-            <dd className="tabular-price type-body font-medium text-[var(--color-ink-primary)]">
-              {confirmation.referenceCode}
-            </dd>
-          </div>
-          {confirmation.roomName ? (
+          <dl className="mt-[var(--space-4)] space-y-[var(--space-2)] border-y border-[var(--color-border-subtle)] py-[var(--space-3)]">
             <div className="flex items-baseline justify-between gap-[var(--space-2)]">
-              <dt className="type-overline text-[var(--color-ink-secondary)]">Room Selection</dt>
-              <dd className="type-body text-[var(--color-ink-primary)]">{confirmation.roomName}</dd>
-            </div>
-          ) : null}
-          {confirmation.nights && confirmation.estimatedTotalNaira ? (
-            <div className="flex items-baseline justify-between gap-[var(--space-2)]">
-              <dt className="type-overline text-[var(--color-ink-secondary)]">
-                Indicative Estimate ({confirmation.nights}{" "}
-                {confirmation.nights === 1 ? "night" : "nights"})
-              </dt>
-              <dd>
-                <Price
-                  amountNaira={confirmation.estimatedTotalNaira}
-                  className="type-body text-[var(--color-ink-primary)]"
-                />
+              <dt className="type-overline text-[var(--color-ink-secondary)]">Reference</dt>
+              <dd className="tabular-price type-body font-medium text-[var(--color-ink-primary)]">
+                {confirmation.referenceCode}
               </dd>
             </div>
-          ) : null}
-        </dl>
+            {confirmation.roomName ? (
+              <div className="flex items-baseline justify-between gap-[var(--space-2)]">
+                <dt className="type-overline text-[var(--color-ink-secondary)]">Room Selection</dt>
+                <dd className="type-body text-[var(--color-ink-primary)]">
+                  {confirmation.roomName.replace(/\s*\[PLACEHOLDER\]\s*/gi, "")}
+                </dd>
+              </div>
+            ) : null}
+            {formattedCheckIn ? (
+              <div className="flex items-baseline justify-between gap-[var(--space-2)]">
+                <dt className="type-overline text-[var(--color-ink-secondary)]">
+                  {confirmation.enquiryType === "room" ? "Dates" : "Preferred Date"}
+                </dt>
+                <dd className="type-body text-right text-[var(--color-ink-primary)]">
+                  {formattedCheckOut
+                    ? `${formattedCheckIn} → ${formattedCheckOut}`
+                    : formattedCheckIn}
+                </dd>
+              </div>
+            ) : null}
+            <div className="flex items-baseline justify-between gap-[var(--space-2)]">
+              <dt className="type-overline text-[var(--color-ink-secondary)]">Guests</dt>
+              <dd className="tabular-price type-body text-[var(--color-ink-primary)]">
+                {confirmation.guestsCount}
+              </dd>
+            </div>
+            {confirmation.nights && confirmation.estimatedTotalNaira ? (
+              <div className="flex items-baseline justify-between gap-[var(--space-2)]">
+                <dt className="type-overline text-[var(--color-ink-secondary)]">
+                  Indicative Estimate ({confirmation.nights}{" "}
+                  {confirmation.nights === 1 ? "night" : "nights"})
+                </dt>
+                <dd>
+                  <Price
+                    amountNaira={confirmation.estimatedTotalNaira}
+                    className="type-body text-[var(--color-ink-primary)]"
+                  />
+                </dd>
+              </div>
+            ) : null}
+          </dl>
 
-        <div className="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-2)]">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setConfirmation(null);
-              setMessage("");
-            }}
-          >
-            Submit Another Enquiry
-          </Button>
+          <div className="mt-[var(--space-4)] flex flex-wrap items-center gap-[var(--space-2)]">
+            {confirmation.isMobileDevice ? (
+              <a
+                href={confirmation.whatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[var(--size-touch-min)] items-center justify-center gap-[var(--space-1)] rounded-[var(--radius-xs)] border border-transparent bg-[var(--color-accent-primary)] px-[var(--space-3)] py-[var(--space-1)] type-small font-medium tracking-[0.01em] text-[var(--color-bg-paper)] transition-[background-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:bg-[var(--color-accent-hover)] active:translate-y-[1px]"
+              >
+                <Icon name="whatsapp" />
+                <span>Open in WhatsApp</span>
+                <Icon name="arrow-external" />
+              </a>
+            ) : (
+              <>
+                <Button variant="primary" onClick={() => setQrModalOpen(true)}>
+                  <Icon name="qrcode" />
+                  <span>Show WhatsApp QR Code</span>
+                </Button>
+                <a
+                  href={confirmation.whatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[var(--size-touch-min)] items-center justify-center gap-[var(--space-1)] rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] bg-transparent px-[var(--space-3)] py-[var(--space-1)] type-small font-medium tracking-[0.01em] text-[var(--color-ink-primary)] transition-[background-color,border-color,color] duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]"
+                >
+                  <Icon name="whatsapp" />
+                  <span>Open WhatsApp Web</span>
+                  <Icon name="arrow-external" />
+                </a>
+              </>
+            )}
+
+            <Button variant="secondary" onClick={handleCopyFromSummary}>
+              <Icon name={copiedSummary ? "check" : "copy"} />
+              <span>{copiedSummary ? "Copied" : "Copy Message"}</span>
+            </Button>
+
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setConfirmation(null);
+                setQrModalOpen(false);
+                setCopiedSummary(false);
+                setMessage("");
+              }}
+            >
+              Submit Another Enquiry
+            </Button>
+          </div>
         </div>
-      </div>
+
+        <WhatsAppQrModal
+          open={qrModalOpen}
+          onClose={() => setQrModalOpen(false)}
+          referenceCode={confirmation.referenceCode}
+          displayPhoneNumber={displayWhatsAppNumber}
+          whatsAppWebUrl={confirmation.whatsAppUrl}
+          qrWhatsAppUrl={confirmation.qrWhatsAppUrl}
+          fullMessage={confirmation.fullWhatsAppMessage}
+          notesTruncatedInQr={confirmation.notesTruncatedInQr}
+        />
+      </>
     );
   }
 
@@ -518,11 +681,12 @@ export function EnquiryForm({
 
       <div className="mt-[var(--space-4)] flex flex-col gap-[var(--space-2)] sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" variant="primary" disabled={submitting} className="w-full sm:w-auto">
-          <span>{submitting ? "Sending Request…" : "Send Enquiry"}</span>
+          <Icon name="whatsapp" />
+          <span>{submitting ? "Preparing WhatsApp…" : "Continue to WhatsApp"}</span>
           <Icon name="arrow-right" />
         </Button>
         <Text variant="caption" tone="secondary">
-          Pay at the hotel. We&apos;ll confirm your dates directly.
+          Opens in WhatsApp (or QR code on laptop). Pay at the hotel.
         </Text>
       </div>
     </form>

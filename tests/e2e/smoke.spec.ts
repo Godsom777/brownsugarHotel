@@ -84,7 +84,9 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
     await expect(page.getByRole("heading", { name: "Prestige 3" })).toBeVisible();
   });
 
-  test("submits a room stay enquiry and displays confirmation reference", async ({ page }) => {
+  test("submits a room stay enquiry, opens desktop WhatsApp QR modal, and displays confirmation reference", async ({
+    page,
+  }) => {
     await page.goto("/#contact");
     await page.getByLabel("Full Name").fill("Adaeze Nwosu");
     await page.getByLabel("Email Address").fill("adaeze@example.com");
@@ -92,10 +94,23 @@ test.describe("Public boutique hotel experience, security, WCAG 2.2 AA & CLS", (
 
     // Respect anti-bot minimum dwell threshold (>= 1.8s)
     await page.waitForTimeout(2000);
-    await page.getByRole("button", { name: /Send Enquiry/i }).click();
+    await page.getByRole("button", { name: /Continue to WhatsApp/i }).click();
+
+    // Desktop browsers open the onsite QR code modal over the confirmation card
+    const modal = page.getByRole("dialog", { name: /Scan to Send on WhatsApp/i });
+    await expect(modal).toBeVisible();
+    await expect(modal.getByRole("img", { name: /WhatsApp QR code/i })).toBeVisible();
+
+    const waWebLink = modal.getByRole("link", { name: /Open WhatsApp Web/i });
+    await expect(waWebLink).toHaveAttribute("href", /^https:\/\/wa\.me\/2348088853119\?text=/);
+
+    // Dismiss modal to reveal the confirmation summary underneath
+    await modal.getByRole("button", { name: /Close WhatsApp QR modal/i }).click();
+    await expect(modal).not.toBeVisible();
 
     await expect(page.getByText(/Enquiry Recorded/i)).toBeVisible();
     await expect(page.getByText(/BSH-\d{8}-\d{4}/)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Show WhatsApp QR Code/i })).toBeVisible();
   });
 
   test("health endpoint reports healthy and /admin requires staff authentication", async ({

@@ -12,11 +12,13 @@ import {
   faChevronLeft,
   faChevronRight,
   faCircleExclamation,
+  faCopy,
   faFire,
   faLeaf,
   faLocationDot,
   faMagnifyingGlass,
   faPhone,
+  faQrcode,
   faStar,
   faUsers,
   faUtensils,
@@ -53,6 +55,8 @@ const ICON_REGISTRY = {
   star: faStar,
   whatsapp: faWhatsapp,
   instagram: faInstagram,
+  copy: faCopy,
+  qrcode: faQrcode,
 } as const satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICON_REGISTRY;
