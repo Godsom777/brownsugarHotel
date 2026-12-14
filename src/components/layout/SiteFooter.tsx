@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { BrandLogo, Icon, Text } from "@/components/ui";
-import { getClientEnv } from "@/lib/env/client";
-import { buildGoogleMapsDirectionsUrl } from "@/lib/location/hotel-location";
+import { getDirectionsUrl } from "@/lib/location/hotel-location";
 import { Container, Grid } from "./Grid";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  const { NEXT_PUBLIC_HOTEL_LAT, NEXT_PUBLIC_HOTEL_LNG } = getClientEnv();
-  const directionsUrl = buildGoogleMapsDirectionsUrl({
-    destination: { lat: NEXT_PUBLIC_HOTEL_LAT, lng: NEXT_PUBLIC_HOTEL_LNG },
-    travelMode: "driving",
-    autoNavigate: true,
-  });
+  const directionsUrl = getDirectionsUrl();
 
   return (
     <footer

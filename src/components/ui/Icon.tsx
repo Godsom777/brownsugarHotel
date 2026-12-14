@@ -7,7 +7,6 @@ import {
   faArrowUpRightFromSquare,
   faBars,
   faBed,
-  faCar,
   faCheck,
   faChevronDown,
   faChevronLeft,
@@ -19,11 +18,9 @@ import {
   faLeaf,
   faLocationCrosshairs,
   faLocationDot,
-  faLock,
   faMagnifyingGlass,
   faPhone,
   faQrcode,
-  faRoute,
   faStar,
   faUsers,
   faUtensils,
@@ -62,11 +59,8 @@ const ICON_REGISTRY = {
   instagram: faInstagram,
   copy: faCopy,
   qrcode: faQrcode,
-  car: faCar,
   directions: faDiamondTurnRight,
   crosshairs: faLocationCrosshairs,
-  lock: faLock,
-  route: faRoute,
 } as const satisfies Record<string, IconDefinition>;
 
 export type IconName = keyof typeof ICON_REGISTRY;

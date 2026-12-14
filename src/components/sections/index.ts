@@ -2,6 +2,6 @@ export { ContactSection, type ContactSectionProps } from "./ContactSection";
 export { EnquiryForm, type EnquiryFormProps, type EnquiryRoomOption } from "./EnquiryForm";
 export { GallerySection } from "./GallerySection";
 export { HeroSection } from "./HeroSection";
-export { LocationMapCard, type LocationMapCardProps } from "./LocationMapCard";
+export { LocationMapCard } from "./LocationMapCard";
 export { MenuSection, type MenuSectionProps } from "./MenuSection";
 export { RoomsSection, type RoomsSectionProps } from "./RoomsSection";

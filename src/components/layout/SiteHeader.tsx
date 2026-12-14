@@ -5,10 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SectionLink } from "@/components/motion";
 import { BrandLogo, Icon } from "@/components/ui";
-import {
-  buildGoogleMapsDirectionsUrl,
-  DEFAULT_HOTEL_COORDINATES,
-} from "@/lib/location/hotel-location";
+import { getDirectionsUrl } from "@/lib/location/hotel-location";
 import { cn } from "@/lib/utils/format";
 
 const NAV_LINKS = [
@@ -18,25 +15,7 @@ const NAV_LINKS = [
   { href: "/#contact", label: "Contact" },
 ] as const;
 
-const MOBILE_DIRECTIONS_URL = (() => {
-  const lat = Number(process.env.NEXT_PUBLIC_HOTEL_LAT);
-  const lng = Number(process.env.NEXT_PUBLIC_HOTEL_LNG);
-  const destination =
-    Number.isFinite(lat) &&
-    Number.isFinite(lng) &&
-    lat >= -90 &&
-    lat <= 90 &&
-    lng >= -180 &&
-    lng <= 180
-      ? { lat, lng }
-      : DEFAULT_HOTEL_COORDINATES;
-
-  return buildGoogleMapsDirectionsUrl({
-    destination,
-    travelMode: "driving",
-    autoNavigate: true,
-  });
-})();
+  const MOBILE_DIRECTIONS_URL = getDirectionsUrl();
 
 export function SiteHeader() {
   const pathname = usePathname();

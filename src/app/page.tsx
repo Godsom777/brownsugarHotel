@@ -22,22 +22,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   ]);
   const initialRoomSlug = typeof resolvedParams.room === "string" ? resolvedParams.room : undefined;
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
-  const {
-    NEXT_PUBLIC_APP_URL,
-    NEXT_PUBLIC_HOTEL_LAT,
-    NEXT_PUBLIC_HOTEL_LNG,
-    NEXT_PUBLIC_GOOGLE_MAPS_URL,
-  } = getClientEnv();
+  const { NEXT_PUBLIC_APP_URL } = getClientEnv();
 
   const jsonLd = buildHotelJsonLd({
     siteUrl: NEXT_PUBLIC_APP_URL,
     rooms,
     menu,
-    location: {
-      lat: NEXT_PUBLIC_HOTEL_LAT,
-      lng: NEXT_PUBLIC_HOTEL_LNG,
-      googleMapsShareUrl: NEXT_PUBLIC_GOOGLE_MAPS_URL,
-    },
   });
 
   return (
