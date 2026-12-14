@@ -33,6 +33,12 @@ describe("Phase 3 public hotel data hydration & Schema.org JSON-LD", () => {
     expect(hotel?.address.addressRegion).toBe("Imo State");
     expect(hotel?.telephone).toBe("+2348133238280");
     expect(hotel?.currenciesAccepted).toBe("NGN");
+    expect(hotel?.geo).toEqual({
+      "@type": "GeoCoordinates",
+      latitude: 5.467677,
+      longitude: 6.9736294,
+    });
+    expect(hotel?.hasMap).toBe("https://maps.app.goo.gl/C7kB1DHLYeYrxUxu7");
     expect(hotel?.containsPlace).toHaveLength(8);
 
     expect(restaurant?.["@type"]).toBe("Restaurant");

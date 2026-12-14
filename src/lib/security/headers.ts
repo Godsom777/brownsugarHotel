@@ -48,6 +48,7 @@ export function buildContentSecurityPolicy({ nonce, isDev = false }: CspOptions)
     `connect-src ${connectSrc}`,
     "media-src 'self'",
     "worker-src 'self' blob:",
+    "frame-src https://www.google.com https://maps.google.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -89,7 +90,7 @@ export function getStaticSecurityHeaders(isDev = false): SecurityHeader[] {
     {
       key: "Permissions-Policy",
       value:
-        "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), usb=(), xr-spatial-tracking=()",
+        "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), usb=(), xr-spatial-tracking=()",
     },
   ];
 

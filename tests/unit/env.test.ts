@@ -28,6 +28,22 @@ describe("environment variable validation", () => {
     expect(fallback.NEXT_PUBLIC_APP_URL).toBe("https://brownsugarhotel.com");
     expect(fallback.NEXT_PUBLIC_SITE_NAME).toBe("Brown Sugar Hotel");
     expect(fallback.NEXT_PUBLIC_WHATSAPP_NUMBER).toBe("2348088853119");
+    expect(fallback.NEXT_PUBLIC_HOTEL_LAT).toBeCloseTo(5.467677, 5);
+    expect(fallback.NEXT_PUBLIC_HOTEL_LNG).toBeCloseTo(6.9736294, 5);
+    expect(fallback.NEXT_PUBLIC_GOOGLE_MAPS_URL).toBe("https://maps.app.goo.gl/C7kB1DHLYeYrxUxu7");
+
+    const customCoords = parseClientEnv({
+      NEXT_PUBLIC_HOTEL_LAT: "5.4812",
+      NEXT_PUBLIC_HOTEL_LNG: "7.0511",
+    });
+    expect(customCoords.NEXT_PUBLIC_HOTEL_LAT).toBeCloseTo(5.4812, 4);
+    expect(customCoords.NEXT_PUBLIC_HOTEL_LNG).toBeCloseTo(7.0511, 4);
+
+    expect(() =>
+      parseClientEnv({
+        NEXT_PUBLIC_HOTEL_LAT: "99.5",
+      }),
+    ).toThrow(/NEXT_PUBLIC_HOTEL_LAT/);
 
     const localWa = parseClientEnv({
       NEXT_PUBLIC_WHATSAPP_NUMBER: "08088853119",

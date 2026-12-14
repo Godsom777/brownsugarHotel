@@ -26,6 +26,7 @@ describe("security headers & strict CSP", () => {
     expect(csp).not.toContain("'unsafe-eval'");
     expect(csp).toContain("font-src 'self'");
     expect(csp).toContain("connect-src 'self'");
+    expect(csp).toContain("frame-src https://www.google.com https://maps.google.com");
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("upgrade-insecure-requests");
@@ -50,5 +51,8 @@ describe("security headers & strict CSP", () => {
     expect(devHeaders.some((h) => h.key === "Strict-Transport-Security")).toBe(false);
     expect(prodHeaders.find((h) => h.key === "X-Content-Type-Options")?.value).toBe("nosniff");
     expect(prodHeaders.find((h) => h.key === "X-Frame-Options")?.value).toBe("DENY");
+    expect(prodHeaders.find((h) => h.key === "Permissions-Policy")?.value).toContain(
+      "geolocation=(self)",
+    );
   });
 });

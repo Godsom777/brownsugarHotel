@@ -5,8 +5,13 @@ import type { PublicRoom } from "@/lib/db/public-data";
 import { getTodayIsoWat } from "@/lib/enquiries/schema";
 import { getClientEnv } from "@/lib/env/client";
 import { getServerEnv } from "@/lib/env/server";
+import {
+  buildGoogleMapsDirectionsUrl,
+  buildHotelLocationConfig,
+} from "@/lib/location/hotel-location";
 import { createFormToken } from "@/lib/security/abuse";
 import { EnquiryForm } from "./EnquiryForm";
+import { LocationMapCard } from "./LocationMapCard";
 
 export interface ContactSectionProps {
   rooms: PublicRoom[];
@@ -15,8 +20,23 @@ export interface ContactSectionProps {
 
 export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) {
   const { CSRF_SECRET } = getServerEnv();
-  const { NEXT_PUBLIC_WHATSAPP_NUMBER } = getClientEnv();
+  const {
+    NEXT_PUBLIC_WHATSAPP_NUMBER,
+    NEXT_PUBLIC_HOTEL_LAT,
+    NEXT_PUBLIC_HOTEL_LNG,
+    NEXT_PUBLIC_GOOGLE_MAPS_URL,
+  } = getClientEnv();
   const initialFormToken = createFormToken(CSRF_SECRET);
+  const hotelLocation = buildHotelLocationConfig({
+    lat: NEXT_PUBLIC_HOTEL_LAT,
+    lng: NEXT_PUBLIC_HOTEL_LNG,
+    googleMapsShareUrl: NEXT_PUBLIC_GOOGLE_MAPS_URL,
+  });
+  const quickDirectionsUrl = buildGoogleMapsDirectionsUrl({
+    destination: { lat: hotelLocation.lat, lng: hotelLocation.lng },
+    travelMode: "driving",
+    autoNavigate: true,
+  });
 
   const today = new Date();
   const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
@@ -55,7 +75,18 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
                     <span>Address</span>
                   </dt>
                   <dd className="type-body mt-[var(--space-0-5)] text-[var(--color-ink-primary)]">
-                    Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State
+                    <p>
+                      Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State
+                    </p>
+                    <a
+                      href={quickDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="type-small mt-[var(--space-1)] inline-flex items-center gap-[var(--space-1)] font-medium text-[var(--color-accent-primary)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-accent-hover)]"
+                    >
+                      <Icon name="directions" />
+                      <span>Open turn-by-turn directions</span>
+                    </a>
                   </dd>
                 </div>
 
@@ -128,6 +159,8 @@ export function ContactSection({ rooms, initialRoomSlug }: ContactSectionProps) 
               />
             </div>
           </Grid>
+
+          <LocationMapCard location={hotelLocation} />
         </Reveal>
       </Container>
     </Section>

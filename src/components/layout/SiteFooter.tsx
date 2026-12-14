@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { BrandLogo, Icon, Text } from "@/components/ui";
+import { getClientEnv } from "@/lib/env/client";
+import { buildGoogleMapsDirectionsUrl } from "@/lib/location/hotel-location";
 import { Container, Grid } from "./Grid";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const { NEXT_PUBLIC_HOTEL_LAT, NEXT_PUBLIC_HOTEL_LNG } = getClientEnv();
+  const directionsUrl = buildGoogleMapsDirectionsUrl({
+    destination: { lat: NEXT_PUBLIC_HOTEL_LAT, lng: NEXT_PUBLIC_HOTEL_LNG },
+    travelMode: "driving",
+    autoNavigate: true,
+  });
 
   return (
     <footer
@@ -77,6 +85,17 @@ export function SiteFooter() {
                     Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road, Owerri, Imo State,
                     Nigeria
                   </span>
+                </p>
+                <p className="flex items-center gap-[var(--space-1)]">
+                  <Icon name="directions" className="text-[var(--color-accent-on-dark)]" />
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[var(--size-touch-min)] items-center underline decoration-[var(--color-border-on-dark)] underline-offset-4 hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    Get Directions (Google Maps)
+                  </a>
                 </p>
                 <p className="flex items-center gap-[var(--space-1)]">
                   <Icon name="clock" className="text-[var(--color-accent-on-dark)]" />

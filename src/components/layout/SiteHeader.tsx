@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SectionLink } from "@/components/motion";
 import { BrandLogo, Icon } from "@/components/ui";
+import {
+  buildGoogleMapsDirectionsUrl,
+  DEFAULT_HOTEL_COORDINATES,
+} from "@/lib/location/hotel-location";
 import { cn } from "@/lib/utils/format";
 
 const NAV_LINKS = [
@@ -13,6 +17,26 @@ const NAV_LINKS = [
   { href: "/#gallery", label: "Gallery" },
   { href: "/#contact", label: "Contact" },
 ] as const;
+
+const MOBILE_DIRECTIONS_URL = (() => {
+  const lat = Number(process.env.NEXT_PUBLIC_HOTEL_LAT);
+  const lng = Number(process.env.NEXT_PUBLIC_HOTEL_LNG);
+  const destination =
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= -90 &&
+    lat <= 90 &&
+    lng >= -180 &&
+    lng <= 180
+      ? { lat, lng }
+      : DEFAULT_HOTEL_COORDINATES;
+
+  return buildGoogleMapsDirectionsUrl({
+    destination,
+    travelMode: "driving",
+    autoNavigate: true,
+  });
+})();
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -138,7 +162,7 @@ export function SiteHeader() {
                   />
                 </SectionLink>
               ))}
-              <div className="pt-[var(--space-2)]">
+              <div className="grid grid-cols-1 gap-[var(--space-1)] pt-[var(--space-2)] sm:grid-cols-2">
                 <SectionLink
                   href="/#contact"
                   onClick={() => setMenuOpen(false)}
@@ -147,6 +171,16 @@ export function SiteHeader() {
                   <span>Book a Room</span>
                   <Icon name="arrow-right" />
                 </SectionLink>
+                <a
+                  href={MOBILE_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="type-small inline-flex min-h-[var(--size-touch-min)] w-full items-center justify-center gap-[var(--space-1)] rounded-[10px] border border-[var(--color-border-strong)] bg-transparent px-[var(--space-3)] font-medium text-[var(--color-ink-primary)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-ink-primary)] hover:bg-[var(--color-bg-subtle)]"
+                >
+                  <Icon name="directions" className="text-[var(--color-accent-primary)]" />
+                  <span>Get Directions</span>
+                </a>
               </div>
             </nav>
           </div>

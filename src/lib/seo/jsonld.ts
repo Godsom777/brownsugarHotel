@@ -1,14 +1,26 @@
 import type { MenuCategoryWithItems } from "@/lib/db/menu-importer";
 import type { PublicRoom } from "@/lib/db/public-data";
+import {
+  DEFAULT_HOTEL_COORDINATES,
+  HOTEL_GOOGLE_MAPS_SHARE_URL,
+} from "@/lib/location/hotel-location";
 
 export interface HotelJsonLdInput {
   siteUrl: string;
   rooms: PublicRoom[];
   menu: MenuCategoryWithItems[];
+  location?: {
+    lat: number;
+    lng: number;
+    googleMapsShareUrl?: string;
+  };
 }
 
-export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
+export function buildHotelJsonLd({ siteUrl, rooms, menu, location }: HotelJsonLdInput) {
   const normalizedUrl = siteUrl.replace(/\/+$/, "");
+  const hotelLat = location?.lat ?? DEFAULT_HOTEL_COORDINATES.lat;
+  const hotelLng = location?.lng ?? DEFAULT_HOTEL_COORDINATES.lng;
+  const hotelMapsUrl = location?.googleMapsShareUrl ?? HOTEL_GOOGLE_MAPS_SHARE_URL;
   const lowestRate = rooms.reduce(
     (min, room) => Math.min(min, room.ratePerNightNaira),
     rooms[0]?.ratePerNightNaira ?? 35000,
@@ -38,8 +50,15 @@ export function buildHotelJsonLd({ siteUrl, rooms, menu }: HotelJsonLdInput) {
           streetAddress: "Plot 4 Sam Okoli Drive, Along Egbu-Naze, Ogbo-osisi Road",
           addressLocality: "Owerri",
           addressRegion: "Imo State",
+          postalCode: "460105",
           addressCountry: "NG",
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: hotelLat,
+          longitude: hotelLng,
+        },
+        hasMap: hotelMapsUrl,
         telephone: "+2348133238280",
         email: "[reservations@brownsugarhotel.com]",
         containsPlace: rooms.map((room) => ({
