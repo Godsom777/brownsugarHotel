@@ -25,6 +25,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
       "0001_prestige_3_two_bedroom.sql",
       "0002_prestige_1_one_bedroom.sql",
       "0003_kitchen_menu_updates.sql",
+      "0004_sharptable_sync.sql",
     ]);
 
     const secondRun = await runMigrations(managed);
@@ -111,16 +112,12 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
   });
 
   it("applies 0003_kitchen_menu_updates.sql cleanly on an already-seeded database", async () => {
-    const initialSchemaSql = readFileSync(
-      join(process.cwd(), "drizzle", "0000_initial_schema.sql"),
-      "utf8",
-    );
     const menuUpdatesSql = readFileSync(
       join(process.cwd(), "drizzle", "0003_kitchen_menu_updates.sql"),
       "utf8",
     );
 
-    await managed.execSql(initialSchemaSql);
+    await runMigrations(managed);
     await importMenuCsv(
       managed.db,
       [

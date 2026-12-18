@@ -18,6 +18,8 @@ export const menuCategories = pgTable(
     slug: varchar("slug", { length: 120 }).notNull().unique(),
     name: varchar("name", { length: 120 }).notNull(),
     description: text("description"),
+    externalSource: varchar("external_source", { length: 32 }),
+    externalId: varchar("external_id", { length: 160 }),
     sortOrder: integer("sort_order").notNull().default(0),
     isActive: boolean("is_active").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -36,6 +38,8 @@ export const menuItems = pgTable(
       .references(() => menuCategories.id, { onDelete: "cascade" }),
     name: varchar("name", { length: 160 }).notNull(),
     description: text("description").notNull().default(""),
+    externalSource: varchar("external_source", { length: 32 }),
+    externalId: varchar("external_id", { length: 160 }),
     priceNaira: integer("price_naira").notNull(),
     dietaryTags: jsonb("dietary_tags").$type<DietaryTag[]>().notNull().default([]),
     isAvailable: boolean("is_available").notNull().default(true),
@@ -50,6 +54,16 @@ export const menuItems = pgTable(
     index("idx_menu_items_sort").on(table.sortOrder),
   ],
 );
+
+export const integrationSyncState = pgTable("integration_sync_state", {
+  provider: varchar("provider", { length: 64 }).primaryKey(),
+  etag: varchar("etag", { length: 255 }),
+  lastDeliveryId: varchar("last_delivery_id", { length: 128 }),
+  lastSyncedAt: timestamp("last_synced_at", { withTimezone: true }),
+  lastStatus: varchar("last_status", { length: 32 }).notNull().default("idle"),
+  lastSummary: jsonb("last_summary").$type<Record<string, unknown>>().notNull().default({}),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 export const rooms = pgTable(
   "rooms",

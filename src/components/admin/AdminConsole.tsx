@@ -91,6 +91,9 @@ export function AdminConsole({
   const [csvText, setCsvText] = useState("");
   const [importingCsv, setImportingCsv] = useState(false);
 
+  // SharpTable live sync state
+  const [syncingSharpTable, setSyncingSharpTable] = useState(false);
+
   const refreshAuditLogs = async () => {
     const res = await fetch("/api/admin/audit");
     if (res.ok) {
@@ -222,6 +225,44 @@ export function AdminConsole({
       await Promise.all([refreshMenu(), refreshAuditLogs()]);
     } finally {
       setImportingCsv(false);
+    }
+  };
+
+  const handleSharpTableSync = async () => {
+    setSyncingSharpTable(true);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/admin/menu/sync", { method: "POST" });
+      const payload = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        summary?: {
+          status: string;
+          itemsCreated: number;
+          itemsUpdated: number;
+          itemsRemoved: number;
+          totalItems: number;
+        };
+      };
+      if (!res.ok || !payload.ok) {
+        setFeedback({ tone: "claret", text: payload.error ?? "SharpTable sync failed." });
+        return;
+      }
+
+      if (payload.summary?.status === "not_modified") {
+        setFeedback({
+          tone: "sage",
+          text: "Kitchen menu is already up to date with SharpTable.",
+        });
+      } else {
+        setFeedback({
+          tone: "sage",
+          text: `Synced ${payload.summary?.totalItems ?? 0} SharpTable items (${payload.summary?.itemsCreated ?? 0} created, ${payload.summary?.itemsUpdated ?? 0} updated, ${payload.summary?.itemsRemoved ?? 0} removed).`,
+        });
+      }
+      await Promise.all([refreshMenu(), refreshAuditLogs()]);
+    } finally {
+      setSyncingSharpTable(false);
     }
   };
 
@@ -473,6 +514,28 @@ export function AdminConsole({
                     {savingDish ? "Saving…" : "Add to Kitchen Menu"}
                   </Button>
                 </form>
+
+                {/* SharpTable Live Sync */}
+                {user.role === "owner" || user.role === "manager" ? (
+                  <div className="rounded-[var(--radius-sm)] border border-[var(--color-border-subtle)] bg-[var(--color-bg-paper)] p-[var(--space-4)]">
+                    <Heading as="h2" level="h3">
+                      SharpTable Menu Sync
+                    </Heading>
+                    <Text variant="caption" tone="secondary" className="mt-[var(--space-1)]">
+                      Pull latest prices, items, and stock status directly from SharpTable
+                      (bs1/bse).
+                    </Text>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      disabled={syncingSharpTable}
+                      onClick={() => void handleSharpTableSync()}
+                      className="mt-[var(--space-3)] w-full"
+                    >
+                      {syncingSharpTable ? "Syncing from SharpTable…" : "Sync Now from SharpTable"}
+                    </Button>
+                  </div>
+                ) : null}
 
                 {/* Bulk CSV Re-Import */}
                 {user.role === "owner" || user.role === "manager" ? (

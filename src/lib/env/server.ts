@@ -25,6 +25,42 @@ const serverEnvSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? v : undefined)),
+  SHARPTABLE_MENU_API_URL: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : "https://app.sharptable.com.ng/api/v1/bs1/bse/menu"))
+    .pipe(z.url("SHARPTABLE_MENU_API_URL must be a valid absolute URL")),
+  SHARPTABLE_API_KEY: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : undefined)),
+  SHARPTABLE_WEBHOOK_SECRET: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : undefined)),
+  SHARPTABLE_TENANT: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : "bs1")),
+  SHARPTABLE_BRANCH: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : "bse")),
+  SHARPTABLE_SYNC_SECRET: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : undefined)),
+  CRON_SECRET: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v : undefined)),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -37,7 +73,12 @@ export function parseServerEnv(rawEnv: Record<string, string | undefined>): Serv
   // Validate public vars alongside server vars
   parseClientEnv(rawEnv);
 
-  const result = serverEnvSchema.safeParse(rawEnv);
+  const normalizedRawEnv = {
+    ...rawEnv,
+    SHARPTABLE_MENU_API_URL: rawEnv.SHARPTABLE_MENU_API_URL?.trim() || rawEnv.SHARPTABLE_API_URL,
+  };
+
+  const result = serverEnvSchema.safeParse(normalizedRawEnv);
   if (!result.success) {
     const formatted = z.prettifyError(result.error);
     throw new Error(`Invalid server environment configuration:\n${formatted}`);

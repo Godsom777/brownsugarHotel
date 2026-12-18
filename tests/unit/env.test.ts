@@ -21,6 +21,25 @@ describe("environment variable validation", () => {
     const server = parseServerEnv(validEnv);
     expect(server.RATE_LIMIT_MAX_REQUESTS).toBe(15);
     expect(server.RATE_LIMIT_WINDOW_SECONDS).toBe(60);
+    expect(server.SHARPTABLE_MENU_API_URL).toBe(
+      "https://app.sharptable.com.ng/api/v1/bs1/bse/menu",
+    );
+
+    const customSharpTable = parseServerEnv({
+      ...validEnv,
+      SHARPTABLE_MENU_API_URL: "https://app.sharptable.com.ng/api/v1/bs1/custom/menu",
+    });
+    expect(customSharpTable.SHARPTABLE_MENU_API_URL).toBe(
+      "https://app.sharptable.com.ng/api/v1/bs1/custom/menu",
+    );
+
+    const legacyAlias = parseServerEnv({
+      ...validEnv,
+      SHARPTABLE_API_URL: "https://app.sharptable.com.ng/api/v1/bs1/legacy/menu",
+    });
+    expect(legacyAlias.SHARPTABLE_MENU_API_URL).toBe(
+      "https://app.sharptable.com.ng/api/v1/bs1/legacy/menu",
+    );
   });
 
   it("defaults omitted public variables and normalizes bare domains", () => {
