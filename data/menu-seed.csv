@@ -1,11 +1,10 @@
 category,name,description,price,dietary_tags,available,sort_order
 Drinks,Life,"Chilled Nigerian lager beer.",₦1700,,true,10
-Drinks,Snooker,"Table game session at the lounge.",₦500,,true,20
 Drinks,4th Street,"Chilled sweet red or white wine bottle.",₦12000,vegetarian|gluten-free,true,30
 Drinks,Fanta,"Chilled orange sparkling soft drink.",₦1000,vegetarian|gluten-free,true,40
 Drinks,Small Nines,"Small bottle of Nines wine.",₦3500,vegetarian|gluten-free,true,50
 Drinks,Medium Stout,"Chilled medium dark stout.",₦2000,,true,60
-Drinks,Big Legend,"Chilled full-size Legend Extra Stout.",₦1700,,true,70
+Drinks,Small Legend,"Chilled small bottle of Legend Extra Stout.",₦1700,,true,70
 Drinks,Yogurt Hebron,"Chilled creamy Hebron yogurt drink.",₦2500,vegetarian|gluten-free,true,80
 Drinks,Budweiser,"Chilled American-style lager.",₦2000,,true,90
 Drinks,Popcorn,"Freshly popped crisp lounge snack.",₦1500,vegetarian|gluten-free,true,100
@@ -37,7 +36,7 @@ Soups and Swallow,Egusi,"Rich melon seed soup cooked with leafy greens and tradi
 Soups and Swallow,Nsala Soup,"Delicate Eastern white soup seasoned with utazi, ehuru, and yam thickener.",₦3500,gluten-free|spicy|signature,true,20
 Soups and Swallow,Vegetable Soup,"Fresh fluted pumpkin and waterleaf simmered in rich palm oil sauce.",₦3500,gluten-free,true,30
 Soups and Swallow,Okro Ugba Soup,"Fresh okra soup enriched with savoury Eastern oil bean salad.",₦3500,gluten-free|signature,true,40
-Soups and Swallow,Uha Soup,"Classic Imo State oha leaf soup thickened with cocoyam and traditional seasoning.",₦3500,gluten-free|signature,true,50
+Soups and Swallow,Oha Soup,"Classic Imo State oha leaf soup thickened with cocoyam and traditional seasoning.",₦3500,gluten-free|signature,true,50
 Soups and Swallow,Ogbọnọ Soup,"Velvety draw soup simmered from wild mango seeds and aromatic spices.",₦3500,gluten-free,true,60
 Soups and Swallow,Afang Soup,"Hearty afang and waterleaf soup slow-cooked in palm oil.",₦3500,gluten-free,true,70
 Soups and Swallow,Okro Soup,"Freshly chopped okra simmered with palm oil and local seasoning.",₦3500,gluten-free,true,80
@@ -60,6 +59,8 @@ Specials,Swallow with Any Soup and Chicken,"Your choice of swallow and tradition
 Specials,PopCorn,"Freshly popped crisp popcorn bowl.",₦1500,vegetarian|gluten-free,true,160
 Specials,Parfait,"Layered creamy yogurt parfait with crunchy granola and fresh fruit.",₦4000,vegetarian,true,170
 Specials,Chicken Sharwarma,"Generous grilled chicken wrap with spiced veggies and creamy house sauce.",₦5500,,true,180
+Specials,Shisha,"Aromatic lounge shisha service.",₦5000,,true,190
+Specials,BBQ Fish and Noodles,"Charcoal-grilled spiced whole fish served alongside stir-fried noodles.",₦25000,spicy|signature,true,200
 Bread,Jumbo Bread,"Freshly baked oversized soft bakery loaf.",₦2000,vegetarian,true,10
 Bread,Sardine Bread,"Soft golden loaf baked with savoury sardine filling.",₦1600,,true,20
 Bread,Butter Bread,"Tender, rich bakery loaf finished with butter.",₦1000,vegetarian,true,30
@@ -67,18 +68,26 @@ Bread,Special Bread,"Signature house-baked enriched bakery loaf.",₦2000,vegeta
 Bread,Egg Roll,"Golden-fried pastry dough wrapped around a whole boiled egg.",₦700,vegetarian,true,50
 Bread,Round Bread (Small),"Warm small round bakery loaf.",₦300,vegetarian,true,60
 Bread,Burger Bread,"Soft freshly baked sesame burger buns.",₦1500,vegetarian,true,70
-Bread,Round Bread (Large),"Warm large round bakery loaf.",₦600,vegetarian,true,80
 Wines,Small Nines,"Small bottle of Nines wine served chilled.",₦3500,vegetarian|gluten-free,true,10
 Wines,Carlo Rossi,"Classic California table wine bottle.",₦20000,vegetarian|gluten-free,true,20
 Wines,Andre,"Crisp sparkling wine served chilled.",₦22000,vegetarian|gluten-free,true,30
 Wines,The Nines,"Full bottle of The Nines wine.",₦15000,vegetarian|gluten-free,true,40
 Wines,Krupnikas,"Traditional spiced honey liqueur.",₦15000,vegetarian|gluten-free,true,50
 Wines,Jameson Green,"Triple-distilled Irish whiskey bottle.",₦40000,gluten-free|signature,true,60
-Spirits,Shisha,"Aromatic lounge shisha service.",₦5000,,true,10
 Spirits,8PM Honey,"Smooth honey-infused whisky bottle.",₦15000,gluten-free,true,20
 Spirits,Tequila Shot,"Single chilled tequila shot served with lime.",₦2000,gluten-free,true,30
 Spirits,Chelsea (BIG),"Large bottle of Chelsea London Dry Gin.",₦8000,gluten-free,true,40
+Spirits,Smirnoff Vodka No. 21 Red (1L),"Triple-distilled classic red-label vodka bottle (1L).",₦25000,gluten-free,true,50
+Spirits,Cîroc Vodka (1L),"Ultra-premium vodka distilled from fine French grapes (1L).",₦45000,gluten-free|signature,true,60
+Spirits,Gordon's London Dry Gin (70cl),"Crisp juniper-forward classic London dry gin bottle (70cl).",₦20485,gluten-free,true,70
+Spirits,Gordon's Moringa Citrus Blend Gin (75cl),"Refreshing gin infused with moringa and citrus notes (75cl).",₦6380,gluten-free,true,80
+Spirits,Sierra Tequila Blanco (70cl),"Clear agave tequila bottle served chilled with lime (70cl).",₦15000,gluten-free,true,90
+Spirits,Don Julio Tequila Blanco (75cl),"Premium 100% blue Weber agave blanco tequila bottle (75cl).",₦135000,gluten-free|signature,true,100
+Spirits,Bacardi Carta Blanca White Rum (75cl),"Light, smooth oak-aged white rum bottle (75cl).",₦15300,gluten-free,true,110
+Spirits,Seaman's Aromatic Schnapps (75cl),"Smooth aromatic Nigerian celebration schnapps bottle (75cl).",₦4640,gluten-free,true,120
 Cream,Ivory Cream,"Smooth chilled Ivory Cream liqueur.",₦3500,vegetarian|gluten-free,true,10
+Cream,Big Amarula,"Full-size bottle of rich South African marula fruit cream liqueur.",₦15000,vegetarian|gluten-free,true,20
+Cream,Small Amarula,"Small bottle of rich South African marula fruit cream liqueur.",₦5000,vegetarian|gluten-free,true,30
 Rice Dishes,Jollof Rice and Goatmeat,"Smoky jollof rice served with tender seasoned goat meat.",₦10500,spicy|signature,true,10
 Rice Dishes,Chinese Fried Rice,"Lightly seasoned wok-tossed rice with mixed vegetables.",₦5500,,true,20
 Rice Dishes,Fried Rice and Goatmeat,"Savory Nigerian fried rice paired with tender spiced goat meat.",₦10500,,true,30
@@ -90,7 +99,6 @@ Rice Dishes,Asian Mifan (Chinese Fried Rice),"Signature stir-fried Asian-style r
 Rice Dishes,Fried Rice and Beef,"Seasoned vegetable fried rice served with tender braised beef.",₦10500,,true,90
 Rice Dishes,Caribbean Rice,"Aromatic island-spiced rice finished with herbs and savoury accompaniments.",₦13500,signature,true,100
 Proteins,Peppered Beef,"Tender beef cubes tossed in fiery house ata-rodo pepper sauce and onions.",₦7000,gluten-free|spicy,true,10
-Proteins,Sharwarma,"Spiced grilled meat wrap with shredded cabbage and house sauce.",₦4000,,true,20
 Proteins,Crispy Chicken,"Golden deep-fried spiced chicken platter.",₦15500,signature,true,30
 Proteins,Peppered Chicken,"Succulent chicken pieces glazed in spicy pepper and onion sauce.",₦7000,gluten-free|spicy,true,40
 Proteins,Ugba and Croaker Fish,"Savoury oil bean salad paired with seasoned grilled croaker fish.",₦7500,gluten-free|spicy|signature,true,50

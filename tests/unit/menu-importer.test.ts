@@ -24,6 +24,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
       "0000_initial_schema.sql",
       "0001_prestige_3_two_bedroom.sql",
       "0002_prestige_1_one_bedroom.sql",
+      "0003_kitchen_menu_updates.sql",
     ]);
 
     const secondRun = await runMigrations(managed);
@@ -40,7 +41,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
 
     expect(summary.categoriesCreated).toBe(9);
     expect(summary.categoriesUpdated).toBe(0);
-    expect(summary.itemsCreated).toBe(104);
+    expect(summary.itemsCreated).toBe(112);
     expect(summary.itemsUpdated).toBe(0);
 
     const menu = await getFullMenu(managed.db);
@@ -107,5 +108,65 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
     expect(activeRooms[0]?.isPlaceholder).toBe(false);
     expect(activeRooms[7]?.slug).toBe("prestige-3");
     expect(activeRooms[7]?.ratePerNightNaira).toBe(150000);
+  });
+
+  it("applies 0003_kitchen_menu_updates.sql cleanly on an already-seeded database", async () => {
+    const initialSchemaSql = readFileSync(
+      join(process.cwd(), "drizzle", "0000_initial_schema.sql"),
+      "utf8",
+    );
+    const menuUpdatesSql = readFileSync(
+      join(process.cwd(), "drizzle", "0003_kitchen_menu_updates.sql"),
+      "utf8",
+    );
+
+    await managed.execSql(initialSchemaSql);
+    await importMenuCsv(
+      managed.db,
+      [
+        "category,name,description,price,dietary_tags,available,sort_order",
+        'Drinks,Big Legend,"Chilled full-size Legend Extra Stout.",₦1700,,true,70',
+        'Soups and Swallow,Uha Soup,"Classic Imo State oha leaf soup.",₦3500,gluten-free|signature,true,50',
+        'Specials,Barbecue Fish,"Whole fish grilled.",₦20000,gluten-free|spicy|signature,true,20',
+        'Bread,Round Bread (Large),"Warm large round bakery loaf.",₦600,vegetarian,true,80',
+        'Spirits,Shisha,"Aromatic lounge shisha service.",₦5000,,true,10',
+        'Cream,Ivory Cream,"Smooth chilled Ivory Cream liqueur.",₦3500,vegetarian|gluten-free,true,10',
+        'Proteins,Sharwarma,"Spiced grilled meat wrap.",₦4000,,true,20',
+      ].join("\n"),
+    );
+
+    await managed.execSql(menuUpdatesSql);
+
+    const menu = await getFullMenu(managed.db);
+    const bySlug = new Map(menu.map((cat) => [cat.slug, cat.items]));
+
+    expect(bySlug.get("drinks")?.map((i) => [i.slug, i.name, i.priceNaira])).toEqual([
+      ["drinks--small-legend", "Small Legend", 1700],
+    ]);
+    expect(bySlug.get("soups-and-swallow")?.map((i) => [i.slug, i.name])).toEqual([
+      ["soups-and-swallow--oha-soup", "Oha Soup"],
+    ]);
+    expect(bySlug.get("bread")).toEqual([]);
+    expect(bySlug.get("proteins")).toEqual([]);
+    expect(bySlug.get("specials")?.map((i) => [i.slug, i.priceNaira])).toEqual([
+      ["specials--barbecue-fish", 20000],
+      ["specials--shisha", 5000],
+      ["specials--bbq-fish-and-noodles", 25000],
+    ]);
+    expect(bySlug.get("spirits")?.map((i) => i.slug)).toEqual([
+      "spirits--smirnoff-vodka-no-21-red-1l",
+      "spirits--ciroc-vodka-1l",
+      "spirits--gordon-s-london-dry-gin-70cl",
+      "spirits--gordon-s-moringa-citrus-blend-gin-75cl",
+      "spirits--sierra-tequila-blanco-70cl",
+      "spirits--don-julio-tequila-blanco-75cl",
+      "spirits--bacardi-carta-blanca-white-rum-75cl",
+      "spirits--seaman-s-aromatic-schnapps-75cl",
+    ]);
+    expect(bySlug.get("cream")?.map((i) => [i.slug, i.priceNaira])).toEqual([
+      ["cream--ivory-cream", 3500],
+      ["cream--big-amarula", 15000],
+      ["cream--small-amarula", 5000],
+    ]);
   });
 });

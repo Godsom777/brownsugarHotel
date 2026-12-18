@@ -32,7 +32,7 @@ describe("menu CSV parser & Naira price normalization", () => {
     const seedCsv = readFileSync(join(process.cwd(), "data", "menu-seed.csv"), "utf8");
     const items = parseMenuCsv(seedCsv);
 
-    expect(items).toHaveLength(104);
+    expect(items).toHaveLength(112);
     const platter = items.find((item) => item.itemName === "Brown Sugar Platter (for 3–5)");
     expect(platter).toBeDefined();
     expect(platter?.priceNaira).toBe(80000);
@@ -44,6 +44,28 @@ describe("menu CSV parser & Naira price normalization", () => {
     expect(ogbono).toBeDefined();
     expect(ogbono?.priceNaira).toBe(3500);
     expect(ogbono?.categorySlug).toBe("soups-and-swallow");
+
+    expect(items.find((item) => item.itemSlug === "soups-and-swallow--oha-soup")?.itemName).toBe(
+      "Oha Soup",
+    );
+    expect(items.find((item) => item.itemSlug === "soups-and-swallow--uha-soup")).toBeUndefined();
+    expect(items.find((item) => item.itemSlug === "bread--round-bread-large")).toBeUndefined();
+    expect(items.find((item) => item.itemSlug === "proteins--sharwarma")).toBeUndefined();
+    expect(items.find((item) => item.itemSlug === "spirits--shisha")).toBeUndefined();
+    expect(items.find((item) => item.itemSlug === "specials--shisha")?.priceNaira).toBe(5000);
+    expect(
+      items.find((item) => item.itemSlug === "specials--bbq-fish-and-noodles")?.priceNaira,
+    ).toBe(25000);
+    expect(items.find((item) => item.itemSlug === "drinks--small-legend")?.priceNaira).toBe(1700);
+    expect(items.find((item) => item.itemSlug === "drinks--big-legend")).toBeUndefined();
+    expect(items.find((item) => item.itemSlug === "cream--big-amarula")?.priceNaira).toBe(15000);
+    expect(items.find((item) => item.itemSlug === "cream--small-amarula")?.priceNaira).toBe(5000);
+    expect(
+      items.find((item) => item.itemSlug === "spirits--don-julio-tequila-blanco-75cl")?.priceNaira,
+    ).toBe(135000);
+    expect(
+      items.find((item) => item.categorySlug === "spirits" && item.itemName.includes("Orijin")),
+    ).toBeUndefined();
   });
 
   it("rejects duplicate items within the same category and unknown dietary tags", () => {
