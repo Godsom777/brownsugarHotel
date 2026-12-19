@@ -10,9 +10,9 @@ import { RoomPhotoFrame } from "./RoomPhotoFrame";
  */
 const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
   exclusive: [
-    "/images/rooms/exclusive-1.jpg",
-    "/images/rooms/exclusive-2.jpg",
-    "/images/rooms/exclusive-3.jpg",
+    "/images/rooms/exclusive-v2-1.jpg",
+    "/images/rooms/exclusive-v2-2.jpg",
+    "/images/rooms/exclusive-v2-3.jpg",
   ],
   premium: [
     "/images/rooms/premium-1.jpg",
@@ -50,12 +50,14 @@ const ROOM_IMAGES_MAP: Record<string, readonly string[]> = {
     "/images/rooms/prestige-2-4.jpg",
   ],
   "prestige-3": [
-    "/images/rooms/prestige-3-1.jpg",
-    "/images/rooms/prestige-3-2.jpg",
-    "/images/rooms/prestige-3-3.jpg",
-    "/images/rooms/prestige-3-4.jpg",
-    "/images/rooms/prestige-3-5.jpg",
-    "/images/rooms/prestige-3-6.jpg",
+    "/images/rooms/prestige-3-v2-1.jpg",
+    "/images/rooms/prestige-3-v2-2.jpg",
+    "/images/rooms/prestige-3-v2-3.jpg",
+    "/images/rooms/prestige-3-v2-4.jpg",
+    "/images/rooms/prestige-3-v2-5.jpg",
+    "/images/rooms/prestige-3-v2-6.jpg",
+    "/images/rooms/prestige-3-v2-7.jpg",
+    "/images/rooms/prestige-3-v2-8.jpg",
   ],
 };
 
