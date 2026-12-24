@@ -1,6 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import type { AppDatabase } from "./client";
 import { type DietaryTag, parseMenuCsv } from "./csv-parser";
+import { normalizeMenuItemName } from "./menu-name-normalizer";
 import { auditLogs, menuCategories, menuItems } from "./schema";
 
 export interface MenuImportOptions {
@@ -195,7 +196,7 @@ export async function getFullMenu(db: AppDatabase): Promise<MenuCategoryWithItem
       .map((item) => ({
         id: item.id,
         slug: item.slug,
-        name: item.name,
+        name: normalizeMenuItemName(item.name),
         description: item.description,
         priceNaira: item.priceNaira,
         dietaryTags: item.dietaryTags,

@@ -38,3 +38,4 @@ npm run test:e2e       # Playwright E2E + axe WCAG 2.2 AA + CLS/LCP checks
 - [STRIDE Threat Model](docs/threat-model.md)
 - [Deployment, Backups & Monitoring Runbook](docs/deployment.md)
 - [Dependency & Font License Audit](docs/licenses.md)
+- [Seasonal Christmas UI — Cleanup & Restore Prompt](docs/seasonal-christmas-cleanup.md)

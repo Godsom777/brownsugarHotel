@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MenuSection } from "@/components/sections";
+import { MenuSection, SeasonalSection } from "@/components/sections";
 import { getPublicHotelData } from "@/lib/db/public-data";
 
 export const metadata: Metadata = {
@@ -16,6 +16,7 @@ export default async function MenuPage() {
 
   return (
     <main id="main-content" tabIndex={-1}>
+      <SeasonalSection allDayMenuHref="#kitchen" />
       <MenuSection categories={menu} />
     </main>
   );

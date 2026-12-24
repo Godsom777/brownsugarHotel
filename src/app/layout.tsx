@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/layout";
 import { WebVitalsReporter } from "@/components/monitoring/WebVitalsReporter";
 import { SmoothScrollProvider } from "@/components/motion";
+import { FestiveSnowCanvas } from "@/components/seasonal";
 import { getClientEnv } from "@/lib/env/client";
 import { displayFont, sansFont } from "@/styles/fonts";
 import "@/styles/globals.css";
@@ -48,6 +49,7 @@ export default async function RootLayout({
         <SkipLink />
         <WebVitalsReporter />
         <SmoothScrollProvider>
+          <FestiveSnowCanvas />
           <SiteHeader />
           {children}
           <SiteFooter />

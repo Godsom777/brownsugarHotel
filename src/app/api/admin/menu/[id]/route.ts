@@ -4,6 +4,7 @@ import { z } from "zod";
 import { authenticateAdminRequest } from "@/lib/auth/session";
 import { writeAuditLog } from "@/lib/db/audit";
 import { ALLOWED_DIETARY_TAGS } from "@/lib/db/csv-parser";
+import { normalizeMenuItemName } from "@/lib/db/menu-name-normalizer";
 import { withAppDatabase } from "@/lib/db/runtime";
 import { menuItems } from "@/lib/db/schema";
 import { getServerEnv } from "@/lib/env/server";
@@ -62,7 +63,10 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
   const { SESSION_SECRET } = getServerEnv();
   const ipHash = hashClientIp(extractClientIp(request.headers), SESSION_SECRET);
-  const updates = parsed.data;
+  const updates = {
+    ...parsed.data,
+    ...(parsed.data.name ? { name: normalizeMenuItemName(parsed.data.name) } : {}),
+  };
 
   const { result: updated } = await withAppDatabase(async (db) => {
     const existing = await db.select().from(menuItems).where(eq(menuItems.id, itemId)).limit(1);

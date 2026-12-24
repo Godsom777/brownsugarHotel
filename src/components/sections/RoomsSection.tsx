@@ -1,5 +1,6 @@
 import { Container, Grid, Section } from "@/components/layout";
 import { Reveal } from "@/components/motion";
+import { FestiveStar } from "@/components/seasonal";
 import { ButtonLink, Heading, Icon, Price, Text } from "@/components/ui";
 import type { PublicRoom } from "@/lib/db/public-data";
 import { RoomPhotoFrame } from "./RoomPhotoFrame";
@@ -69,17 +70,20 @@ export function RoomsSection({ rooms }: RoomsSectionProps) {
       <Container>
         <Grid className="border-b border-[var(--color-border-strong)]/50 pb-[var(--space-6)]">
           <div className="col-span-4 lg:col-span-6">
-            <Text variant="overline" tone="accent">
-              Rooms
-            </Text>
+            <div className="flex items-center gap-[var(--space-1)]">
+              <FestiveStar className="text-[0.85rem] text-[var(--color-festive-pine)]" />
+              <Text variant="overline" tone="accent">
+                Rooms · Festive Stays
+              </Text>
+            </div>
             <Heading as="h2" level="h1" id="rooms-heading" className="mt-[var(--space-2)]">
               Rest well. Wake up refreshed.
             </Heading>
           </div>
           <div className="col-span-4 flex flex-col justify-end lg:col-span-5 lg:col-start-8">
             <Text variant="body" tone="secondary">
-              Eight room tiers for work trips, weekends, and long stays. 24-hour power and fast
-              Wi-Fi come standard, with complimentary Breakfast on all room tiers!.
+              Eight room tiers for holiday getaways, work trips, and long stays. 24-hour power and
+              fast Wi-Fi come standard, with complimentary breakfast on all room tiers.
             </Text>
           </div>
         </Grid>

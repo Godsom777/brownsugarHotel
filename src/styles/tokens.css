@@ -36,6 +36,16 @@
   --color-status-claret: #8b2626; /* 7.2:1 on Cream */
   --color-status-claret-bg: #f6e4e4;
 
+  /* --- Seasonal Festive Tokens (WCAG 2.2 AA verified) --- */
+  --color-festive-pine: #1e4d36; /* 8.9:1 on Cream, 9.4:1 on Alabaster */
+  --color-festive-pine-hover: #163a28; /* 11.8:1 on Cream */
+  --color-festive-pine-bg: #e7f1eb; /* Soft Evergreen Frost */
+  --color-festive-crimson: #8e1f2d; /* 7.4:1 on Cream, 7.8:1 on Alabaster */
+  --color-festive-crimson-bg: #f8e8ea; /* Soft Holiday Berry Wash */
+  --color-festive-gold: #8a5a14; /* 5.7:1 on Cream */
+  --color-festive-gold-on-dark: #e6b96e; /* 10.4:1 on Espresso */
+  --color-festive-pine-on-dark: #86c9a5; /* 9.9:1 on Espresso */
+
   /* --- Interactive Focus Rings --- */
   --color-focus-ring: #9a521e;
   --color-focus-ring-dark: #d89555;

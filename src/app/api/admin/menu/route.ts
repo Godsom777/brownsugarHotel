@@ -5,6 +5,7 @@ import { authenticateAdminRequest } from "@/lib/auth/session";
 import { writeAuditLog } from "@/lib/db/audit";
 import { ALLOWED_DIETARY_TAGS, slugify } from "@/lib/db/csv-parser";
 import { getFullMenu } from "@/lib/db/menu-importer";
+import { normalizeMenuItemName } from "@/lib/db/menu-name-normalizer";
 import { withAppDatabase } from "@/lib/db/runtime";
 import { menuCategories, menuItems } from "@/lib/db/schema";
 import { getServerEnv } from "@/lib/env/server";
@@ -79,13 +80,14 @@ export async function POST(request: NextRequest) {
         throw new Error("CATEGORY_NOT_FOUND");
       }
 
-      const itemSlug = `${cat[0].slug}--${slugify(data.name)}`;
+      const normalizedName = normalizeMenuItemName(data.name);
+      const itemSlug = `${cat[0].slug}--${slugify(normalizedName)}`;
       const inserted = await db
         .insert(menuItems)
         .values({
           slug: itemSlug,
           categoryId: data.categoryId,
-          name: data.name,
+          name: normalizedName,
           description: data.description,
           priceNaira: data.priceNaira,
           dietaryTags: data.dietaryTags,

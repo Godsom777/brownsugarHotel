@@ -31,6 +31,14 @@
   --color-claret: var(--color-status-claret);
   --color-claret-bg: var(--color-status-claret-bg);
 
+  --color-festive-pine: var(--color-festive-pine);
+  --color-festive-pine-bg: var(--color-festive-pine-bg);
+  --color-festive-crimson: var(--color-festive-crimson);
+  --color-festive-crimson-bg: var(--color-festive-crimson-bg);
+  --color-festive-gold: var(--color-festive-gold);
+  --color-festive-gold-on-dark: var(--color-festive-gold-on-dark);
+  --color-festive-pine-on-dark: var(--color-festive-pine-on-dark);
+
   --font-display: var(--font-display), var(--font-sans), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
 

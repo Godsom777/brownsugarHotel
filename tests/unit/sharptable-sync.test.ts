@@ -375,5 +375,52 @@ describe("SharpTable webhook verification and menu sync", () => {
       const menu = await getFullMenu(managed.db);
       expect(menu[0]?.items).toHaveLength(1);
     });
+
+    it('normalizes "Uha Soup" from SharpTable POS payloads to "Oha Soup"', async () => {
+      const uhaFetch: typeof fetch = async () =>
+        new Response(
+          JSON.stringify({
+            categories: [
+              {
+                id: "cat-soups",
+                name: "Soups and Swallow",
+                slug: "soups-and-swallow",
+                sort_order: 10,
+                is_active: true,
+              },
+            ],
+            items: [
+              {
+                id: "item-uha",
+                category_id: "cat-soups",
+                name: "Uha Soup",
+                description: "Classic Imo State oha leaf soup.",
+                price: 3500,
+                is_available: true,
+                in_stock: true,
+                sort_order: 50,
+              },
+            ],
+          }),
+          {
+            status: 200,
+            headers: { "content-type": "application/json", etag: '"uha-v1"' },
+          },
+        );
+
+      const summary = await syncSharpTableMenu(managed.db, {
+        apiUrl: "https://app.sharptable.com.ng/api/v1/bs1/bse/menu",
+        apiKey: "st_live_test_key",
+        tenant: "bs1",
+        branch: "bse",
+        trigger: "admin",
+        fetchImpl: uhaFetch,
+      });
+
+      expect(summary.status).toBe("synced");
+      const menu = await getFullMenu(managed.db);
+      expect(menu[0]?.items[0]?.name).toBe("Oha Soup");
+      expect(menu[0]?.items[0]?.slug).toBe("soups-and-swallow--oha-soup");
+    });
   });
 });

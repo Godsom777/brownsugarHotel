@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FestiveHollyAccent, FestiveStar } from "@/components/seasonal";
 import { BrandLogo, Icon, Text } from "@/components/ui";
 import { getDirectionsUrl } from "@/lib/location/hotel-location";
 import { Container, Grid } from "./Grid";
@@ -10,8 +11,16 @@ export function SiteFooter() {
   return (
     <footer
       data-polarity="dark"
-      className="surface-grain border-t border-[var(--color-border-on-dark)] bg-[var(--color-bg-espresso)] py-[var(--space-10)] text-[var(--color-ink-on-dark)]"
+      className="surface-grain relative border-t border-[var(--color-border-on-dark)] bg-[var(--color-bg-espresso)] py-[var(--space-10)] text-[var(--color-ink-on-dark)]"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+        style={{
+          background:
+            "linear-gradient(90deg, var(--color-festive-pine) 0%, var(--color-festive-gold-on-dark) 50%, var(--color-festive-crimson) 100%)",
+        }}
+      />
       <div className="relative z-10">
         <Container>
           <Grid className="border-b border-[var(--color-border-on-dark)] pb-[var(--space-8)]">
@@ -26,6 +35,12 @@ export function SiteFooter() {
               <Text variant="body" tone="muted-dark" className="mt-[var(--space-3)]">
                 Clean rooms, good food, and quiet evenings in Egbu, Owerri.
               </Text>
+              <div className="mt-[var(--space-3)] inline-flex items-center gap-[var(--space-1)] rounded-full border border-[var(--color-border-on-dark)] bg-[var(--color-bg-molasses)]/75 px-[var(--space-2)] py-[0.375rem]">
+                <FestiveHollyAccent polarity="dark" />
+                <span className="type-caption text-[var(--color-festive-gold-on-dark)]">
+                  Season&apos;s Greetings &amp; Merry Christmas from Owerri.
+                </span>
+              </div>
             </div>
 
             <div className="col-span-4 md:col-span-4 lg:col-span-3 lg:col-start-7">
@@ -33,6 +48,15 @@ export function SiteFooter() {
                 Explore
               </Text>
               <ul className="mt-[var(--space-2)] flex flex-col gap-[var(--space-1)]">
+                <li>
+                  <Link
+                    href="/#seasons-special"
+                    className="type-small inline-flex min-h-[var(--size-touch-min)] items-center gap-[0.375rem] text-[var(--color-festive-gold-on-dark)] hover:text-[var(--color-ink-on-dark)]"
+                  >
+                    <FestiveStar className="text-[0.8rem]" />
+                    <span>Season&apos;s Special</span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/rooms"

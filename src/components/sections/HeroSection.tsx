@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Container } from "@/components/layout";
-import { usePrefersReducedMotion } from "@/components/motion";
+import { SectionLink, usePrefersReducedMotion } from "@/components/motion";
+import { FestiveStar } from "@/components/seasonal";
+import { Icon } from "@/components/ui";
 import { cn } from "@/lib/utils/format";
 
 interface HeroScene {
@@ -113,6 +115,13 @@ export function HeroSection() {
         <Container>
           <div className="flex flex-col justify-between gap-[var(--space-4)] lg:flex-row lg:items-end lg:gap-[var(--space-6)]">
             <div className="max-w-[40rem]">
+              <div className="mb-[var(--space-2)] inline-flex items-center gap-[var(--space-1)] rounded-full border border-[var(--color-festive-gold-on-dark)]/40 bg-[var(--color-bg-espresso)]/70 px-[0.875rem] py-[0.375rem] backdrop-blur-md">
+                <FestiveStar className="text-[0.875rem] text-[var(--color-festive-gold-on-dark)]" />
+                <span className="type-overline text-[var(--color-festive-gold-on-dark)]">
+                  Season&apos;s Greetings · Christmas at Brown Sugar
+                </span>
+              </div>
+
               <h1
                 id="hero-heading"
                 className="font-[family-name:var(--font-display)] text-[clamp(2.65rem,1.85rem+3.4vw,4.6rem)] leading-[1.03] font-normal tracking-[-0.015em] text-[var(--color-ink-on-dark)]"
@@ -124,6 +133,20 @@ export function HeroSection() {
               <p className="mt-[var(--space-2)] max-w-[40ch] text-[clamp(1rem,0.95rem+0.25vw,1.15rem)] leading-[1.58] text-[var(--color-ink-on-dark)]/92 sm:mt-[var(--space-3)]">
                 Clean rooms, poolside evenings at Sugar&apos;s View, and good food till late.
               </p>
+
+              <div className="mt-[var(--space-3)] flex flex-wrap items-center gap-[var(--space-1)]">
+                <SectionLink
+                  href="/#seasons-special"
+                  className="type-small inline-flex min-h-[var(--size-touch-min)] items-center gap-[var(--space-1)] rounded-full border border-[var(--color-festive-gold-on-dark)]/45 bg-[var(--color-bg-espresso)]/82 px-[var(--space-3)] font-medium text-[var(--color-ink-on-dark)] backdrop-blur-md transition-[background-color,border-color,transform] duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-festive-gold-on-dark)] hover:bg-[var(--color-bg-espresso)] active:translate-y-[1px]"
+                >
+                  <FestiveStar className="text-[0.875rem] text-[var(--color-festive-gold-on-dark)]" />
+                  <span>Explore Christmas Merry Booster</span>
+                  <Icon
+                    name="arrow-right"
+                    className="text-[0.8125rem] text-[var(--color-festive-gold-on-dark)]"
+                  />
+                </SectionLink>
+              </div>
             </div>
 
             {/* Small Preview Boxes */}

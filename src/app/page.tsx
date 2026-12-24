@@ -5,6 +5,7 @@ import {
   HeroSection,
   MenuSection,
   RoomsSection,
+  SeasonalSection,
 } from "@/components/sections";
 import { getPublicHotelData } from "@/lib/db/public-data";
 import { getClientEnv } from "@/lib/env/client";
@@ -38,6 +39,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
+      <SeasonalSection />
       <RoomsSection rooms={rooms} />
       <MenuSection categories={menu} />
       <GallerySection />

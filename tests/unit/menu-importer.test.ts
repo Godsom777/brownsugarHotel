@@ -26,6 +26,7 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
       "0002_prestige_1_one_bedroom.sql",
       "0003_kitchen_menu_updates.sql",
       "0004_sharptable_sync.sql",
+      "0005_rename_uha_to_oha_soup.sql",
     ]);
 
     const secondRun = await runMigrations(managed);
@@ -164,6 +165,30 @@ describe("Phase 1 database migrations, menu CSV importer & room seeder", () => {
       ["cream--ivory-cream", 3500],
       ["cream--big-amarula", 15000],
       ["cream--small-amarula", 5000],
+    ]);
+  });
+
+  it("applies 0005_rename_uha_to_oha_soup.sql to rename legacy POS-synced Uha Soup rows", async () => {
+    const renameSql = readFileSync(
+      join(process.cwd(), "drizzle", "0005_rename_uha_to_oha_soup.sql"),
+      "utf8",
+    );
+
+    await runMigrations(managed);
+    await managed.execSql(`
+      INSERT INTO "menu_categories" ("slug", "name", "sort_order", "is_active")
+      VALUES ('soups-and-swallow', 'Soups and Swallow', 10, true);
+
+      INSERT INTO "menu_items" ("slug", "category_id", "name", "description", "price_naira", "dietary_tags", "is_available", "is_featured", "sort_order")
+      SELECT 'soups-and-swallow--uha-soup', id, 'Uha Soup', 'Traditional soup.', 3500, '[]'::jsonb, true, false, 10
+      FROM "menu_categories" WHERE "slug" = 'soups-and-swallow';
+    `);
+
+    await managed.execSql(renameSql);
+
+    const menu = await getFullMenu(managed.db);
+    expect(menu[0]?.items.map((i) => [i.slug, i.name])).toEqual([
+      ["soups-and-swallow--oha-soup", "Oha Soup"],
     ]);
   });
 });

@@ -9,8 +9,10 @@ import {
   MOTION_DURATION,
   MOTION_EASE,
   registerGsapPlugins,
+  SectionLink,
   usePrefersReducedMotion,
 } from "@/components/motion";
+import { FestiveStar } from "@/components/seasonal";
 import { Heading, Icon, MenuRow, Text, TextInput } from "@/components/ui";
 import type { DietaryTag } from "@/lib/db/csv-parser";
 import type { MenuCategoryWithItems } from "@/lib/db/menu-importer";
@@ -197,9 +199,12 @@ export function MenuSection({ categories }: MenuSectionProps) {
         <Grid className="items-start">
           {/* Sticky Editorial Index & Filters Rail (Cols 1-4) */}
           <aside className="col-span-4 lg:sticky lg:top-[6rem] lg:col-span-4">
-            <Text variant="overline" tone="accent">
-              The Kitchen
-            </Text>
+            <div className="flex items-center gap-[var(--space-1)]">
+              <FestiveStar className="text-[0.85rem] text-[var(--color-festive-pine)]" />
+              <Text variant="overline" tone="accent">
+                The Kitchen
+              </Text>
+            </div>
             <Heading as="h2" level="h1" id="kitchen-heading" className="mt-[var(--space-2)]">
               Good food, cooked fresh all day.
             </Heading>
@@ -207,6 +212,22 @@ export function MenuSection({ categories }: MenuSectionProps) {
               Local soups, smoky grills, fresh bread, and cold drinks—served in the lounge or sent
               to your room.
             </Text>
+
+            <SectionLink
+              href="#seasons-special"
+              className="mt-[var(--space-3)] flex min-h-[var(--size-touch-min)] items-center justify-between gap-[var(--space-2)] rounded-[12px] border border-[var(--color-festive-pine)]/25 bg-[var(--color-festive-pine-bg)]/75 px-[var(--space-2)] py-[var(--space-1)] transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-festive-pine)]/55 hover:bg-[var(--color-festive-pine-bg)]"
+            >
+              <span className="flex items-center gap-[var(--space-1)]">
+                <FestiveStar className="text-[0.9rem] text-[var(--color-festive-pine)]" />
+                <span className="type-caption font-semibold text-[var(--color-festive-pine)]">
+                  Christmas Merry Booster · 10 Seasonal Specials
+                </span>
+              </span>
+              <Icon
+                name="arrow-right"
+                className="text-[0.75rem] text-[var(--color-festive-pine)]"
+              />
+            </SectionLink>
 
             {/* Dish Search Input */}
             <div className="mt-[var(--space-4)]">

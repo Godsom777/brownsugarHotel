@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizeMenuItemName } from "./menu-name-normalizer";
 
 export const ALLOWED_DIETARY_TAGS = [
   "vegetarian",
@@ -200,13 +201,14 @@ export function parseMenuCsv(csvText: string): ParsedMenuCsvRow[] {
     }
 
     const data = validated.data;
+    const normalizedItemName = normalizeMenuItemName(data.name);
     const priceNaira = parseNairaPrice(data.price, rowNumber);
     const categorySlug = slugify(data.category);
-    const itemSlug = `${categorySlug}--${slugify(data.name)}`;
+    const itemSlug = `${categorySlug}--${slugify(normalizedItemName)}`;
 
     if (seenItemSlugs.has(itemSlug)) {
       throw new Error(
-        `Row ${rowNumber}: Duplicate menu item "${data.name}" within category "${data.category}".`,
+        `Row ${rowNumber}: Duplicate menu item "${normalizedItemName}" within category "${data.category}".`,
       );
     }
     seenItemSlugs.add(itemSlug);
@@ -250,7 +252,7 @@ export function parseMenuCsv(csvText: string): ParsedMenuCsvRow[] {
       rowNumber,
       categoryName: data.category,
       categorySlug,
-      itemName: data.name,
+      itemName: normalizedItemName,
       itemSlug,
       description: data.description,
       priceNaira,

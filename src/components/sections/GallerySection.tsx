@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Container, Grid, Section } from "@/components/layout";
 import { usePrefersReducedMotion } from "@/components/motion";
+import { FestiveHollyAccent } from "@/components/seasonal";
 import { Heading, Icon, Text } from "@/components/ui";
 
 interface GalleryPlate {
@@ -105,9 +106,12 @@ export function GallerySection() {
       <Container>
         <Grid className="items-end">
           <div className="col-span-4 lg:col-span-6">
-            <Text variant="overline" tone="accent-dark">
-              Gallery
-            </Text>
+            <div className="flex items-center gap-[var(--space-1)]">
+              <FestiveHollyAccent polarity="dark" />
+              <Text variant="overline" tone="accent-dark">
+                Gallery · Holiday Evenings
+              </Text>
+            </div>
             <Heading
               as="h2"
               level="h1"

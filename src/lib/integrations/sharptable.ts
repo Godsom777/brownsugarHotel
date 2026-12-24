@@ -4,6 +4,7 @@ import { z } from "zod";
 import { writeAuditLog } from "@/lib/db/audit";
 import type { AppDatabase } from "@/lib/db/client";
 import { slugify } from "@/lib/db/csv-parser";
+import { normalizeMenuItemName } from "@/lib/db/menu-name-normalizer";
 import { integrationSyncState, menuCategories, menuItems } from "@/lib/db/schema";
 
 export const SHARPTABLE_SOURCE = "sharptable";
@@ -356,6 +357,7 @@ export async function applySharpTableMenuSnapshot(
 
   interface ResolvedIncomingItem {
     raw: (typeof payload.items)[number];
+    normalizedName: string;
     categoryId: number;
     categorySlug: string;
     desiredSlug: string;
@@ -377,7 +379,11 @@ export async function applySharpTableMenuSnapshot(
       continue;
     }
 
-    const desiredSlug = `${categorySlug}--${safeSlug(raw.name, "item", raw.id)}`.slice(0, 200);
+    const normalizedName = normalizeMenuItemName(raw.name);
+    const desiredSlug = `${categorySlug}--${safeSlug(normalizedName, "item", raw.id)}`.slice(
+      0,
+      200,
+    );
     const candidateByExt = itemByExternalId.get(raw.id);
     const candidateBySlug = itemBySlug.get(desiredSlug);
     const existing =
@@ -393,6 +399,7 @@ export async function applySharpTableMenuSnapshot(
 
     resolvedItems.push({
       raw,
+      normalizedName,
       categoryId,
       categorySlug,
       desiredSlug,
@@ -425,7 +432,7 @@ export async function applySharpTableMenuSnapshot(
   let itemsUpdated = 0;
 
   for (const entry of resolvedItems) {
-    const { raw, categoryId, desiredSlug, sortOrder, existing } = entry;
+    const { raw, normalizedName, categoryId, desiredSlug, sortOrder, existing } = entry;
     const isAvailable = raw.is_available && raw.in_stock;
 
     if (existing) {
@@ -445,7 +452,7 @@ export async function applySharpTableMenuSnapshot(
         .set({
           slug: targetSlug,
           categoryId,
-          name: raw.name,
+          name: normalizedName,
           description: nextDescription,
           priceNaira: raw.price,
           isAvailable,
@@ -464,7 +471,7 @@ export async function applySharpTableMenuSnapshot(
         .values({
           slug: targetSlug,
           categoryId,
-          name: raw.name,
+          name: normalizedName,
           description: raw.description?.trim().slice(0, 400) ?? "",
           priceNaira: raw.price,
           dietaryTags: [],
